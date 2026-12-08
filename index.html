@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bobby Yang · Motion graphics, 3D and design</title>
+<meta name="description" content="Bobby Yang is a motion graphic artist, 3D artist and graphic designer based in Durban, South Africa.">
+<meta property="og:title" content="Bobby Yang · Motion graphics, 3D and design">
+<meta property="og:description" content="Motion graphic artist, 3D artist and graphic designer based in Durban, South Africa.">
+<meta property="og:image" content="assets/img/showreel.jpg">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --fog:#E6E9EE; --paper:#F4F6F8; --ink:#1B2140; --ink2:#4A5170; --line:#C9CED8;
+  --coral:#FF5A36; --sea:#0E7C86; --frame:#0F1426;
+  --display:'Bricolage Grotesque',system-ui,sans-serif; --body:'Instrument Sans',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--fog);color:var(--ink);font:17px/1.6 var(--body);-webkit-font-smoothing:antialiased}
+a{color:var(--sea);text-underline-offset:3px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--coral);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 28px}
+header{display:flex;justify-content:space-between;align-items:center;padding:26px 0}
+.logo{font:700 22px/1 var(--display);letter-spacing:-.02em;color:var(--ink);text-decoration:none}
+nav a{color:var(--ink2);text-decoration:none;margin-left:26px;font-weight:500}
+nav a:hover{color:var(--ink)}
+
+/* hero */
+.hero{display:grid;grid-template-columns:5fr 7fr;gap:56px;align-items:center;padding:40px 0 80px}
+.name{font-family:var(--display);font-weight:800;font-stretch:75%;font-size:clamp(64px,10vw,148px);line-height:.86;letter-spacing:-.035em}
+.name span{display:block;font-weight:300;font-stretch:100%;color:var(--ink2)}
+.lede{font-size:20px;color:var(--ink2);max-width:30ch;margin:28px 0 30px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:13px 22px;border-radius:999px;font-weight:600;text-decoration:none;border:2px solid var(--ink);color:var(--ink)}
+.btn.solid{background:var(--ink);color:var(--paper)}
+.btn:hover{background:var(--coral);border-color:var(--coral);color:#fff}
+
+/* the editor: video + timeline */
+.editor{background:var(--frame);border-radius:14px;padding:12px;box-shadow:0 30px 60px -30px rgba(15,20,38,.6)}
+.editor video{display:block;width:100%;aspect-ratio:16/9;border-radius:6px;background:#000}
+.bar{display:flex;align-items:center;gap:12px;padding:12px 4px 8px;color:#C8CEE0;font:600 14px var(--display);font-variant-numeric:tabular-nums}
+.bar button{background:none;border:0;color:#fff;cursor:pointer;width:34px;height:34px;border-radius:50%;display:grid;place-items:center}
+.bar button:hover{background:rgba(255,255,255,.1)}
+.tc{min-width:110px}
+.track{position:relative;display:flex;gap:3px;height:46px;margin:0 4px 4px}
+.clip{flex:var(--d);border:0;border-radius:5px;cursor:pointer;color:rgba(255,255,255,.92);font:600 12px var(--body);text-align:left;padding:6px 8px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;background:var(--c);opacity:.75}
+.clip:hover,.clip.on{opacity:1}
+.head{position:absolute;top:-6px;bottom:-6px;width:2px;background:var(--coral);left:0;pointer-events:none}
+.head:before{content:"";position:absolute;top:-4px;left:-6px;border:7px solid transparent;border-top-color:var(--coral)}
+.hint{color:#8C93AD;font-size:13px;padding:6px 4px 2px}
+
+section{padding:90px 0;border-top:1px solid var(--line)}
+h2{font:800 clamp(40px,6vw,76px)/1 var(--display);font-stretch:80%;letter-spacing:-.03em;margin-bottom:14px}
+.intro{color:var(--ink2);max-width:58ch;margin-bottom:48px}
+
+/* work list */
+.work{display:grid;gap:64px}
+.piece{display:grid;grid-template-columns:7fr 5fr;gap:40px;align-items:center}
+.piece:nth-child(even){grid-template-columns:5fr 7fr}
+.piece:nth-child(even) .media{order:2}
+.media{position:relative;border-radius:12px;overflow:hidden;background:var(--frame)}
+.media video{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.piece h3{font:700 34px/1.1 var(--display);letter-spacing:-.02em;margin-bottom:10px}
+.piece p{color:var(--ink2);margin-bottom:14px;max-width:46ch}
+.meta{display:flex;flex-wrap:wrap;gap:8px;list-style:none}
+.meta li{font-size:14px;padding:4px 12px;border-radius:999px;background:var(--paper);border:1px solid var(--line)}
+.play{position:absolute;right:14px;bottom:14px;background:rgba(15,20,38,.75);color:#fff;border:0;border-radius:999px;padding:8px 14px;font:600 13px var(--body);cursor:pointer}
+
+/* 3D */
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.render{aspect-ratio:4/5;border-radius:12px;overflow:hidden;background:var(--frame);position:relative;margin-bottom:16px}
+.render img{width:100%;height:100%;object-fit:cover;display:block}
+.render.empty{display:grid;place-items:center;text-align:center;color:#8C93AD;padding:24px;
+  background:repeating-linear-gradient(135deg,#141A31 0 14px,#11162A 14px 28px)}
+.render.empty strong{display:block;color:#E6E9EE;font:700 20px var(--display);margin-bottom:4px}
+.grid3 h3{font:700 24px/1.2 var(--display);margin-bottom:6px}
+.grid3 p{color:var(--ink2);font-size:16px}
+
+/* skills */
+.skills{display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
+.skills h3{font:700 22px var(--display);margin-bottom:16px;padding-bottom:10px;border-bottom:2px solid var(--ink)}
+.skill{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.skill b{font-weight:600}
+.pips{display:flex;gap:4px;align-items:center}
+.pips i{width:16px;height:8px;border-radius:2px;background:var(--line)}
+.pips i.f{background:var(--ink)} .pips i.h{background:linear-gradient(90deg,var(--ink) 50%,var(--line) 50%)}
+.pips em{font-style:normal;font-variant-numeric:tabular-nums;font-weight:600;margin-left:10px;width:28px;text-align:right}
+.note{color:var(--ink2);font-size:15px;margin-top:28px}
+
+/* about */
+.about{display:grid;grid-template-columns:5fr 7fr;gap:56px}
+.about p{margin-bottom:16px;max-width:60ch}
+.facts{list-style:none}
+.facts li{display:flex;gap:16px;padding:12px 0;border-bottom:1px solid var(--line)}
+.facts span{color:var(--ink2);min-width:110px}
+
+footer{background:var(--ink);color:var(--fog);padding:90px 0 50px}
+footer h2{color:#fff}
+footer p{color:#B9C0D6;max-width:50ch;margin-bottom:28px}
+footer .btn{border-color:#fff;color:#fff}
+footer .btn.solid{background:#fff;color:var(--ink)}
+.small{margin-top:70px;color:#8C93AD;font-size:14px}
+
+@media (max-width:900px){
+  .hero,.piece,.piece:nth-child(even),.about{grid-template-columns:1fr}
+  .piece:nth-child(even) .media{order:0}
+  .grid3,.skills{grid-template-columns:1fr}
+  nav a:not(:last-child){display:none}
+  .clip{font-size:0}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="logo" href="#top">Bobby Yang</a>
+    <nav><a href="#work">Motion</a><a href="#3d">3D</a><a href="#skills">Skills</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+  </header>
+
+  <main id="top">
+  <div class="hero">
+    <div>
+      <h1 class="name">Bobby<span>Yang</span></h1>
+      <p class="lede">Motion graphic artist, 3D artist and graphic designer, making things move in Durban, South Africa.</p>
+      <div class="btns"><a class="btn solid" href="#work">See the work</a><a class="btn" href="#contact">Get in touch</a></div>
+    </div>
+
+    <div class="editor" aria-label="Showreel player">
+      <video id="reel" src="assets/video/showreel.mp4" poster="assets/img/showreel.jpg" muted autoplay loop playsinline preload="metadata"></video>
+      <div class="bar">
+        <button id="pp" aria-label="Pause">❚❚</button>
+        <button id="snd" aria-label="Turn sound on">🔇</button>
+        <span class="tc" id="tc">00:00 / 01:00</span>
+        <span id="chap" style="color:#fff"></span>
+      </div>
+      <div class="track" id="track"><div class="head" id="head"></div></div>
+      <div class="hint">Click a clip on the timeline to jump to that part of my intro.</div>
+    </div>
+  </div>
+
+  <section id="work">
+    <h2>Motion</h2>
+    <p class="intro">Recent pieces I directed and built in 2026, using AI tools like Claude to speed up the animation and sound.</p>
+    <div class="work" id="workList"></div>
+  </section>
+
+  <section id="3d">
+    <h2>3D</h2>
+    <p class="intro">Characters and scenes I'm building in Blender, with Meshy for base models and Mixamo for rigging and motion.</p>
+    <div class="grid3" id="grid3"></div>
+  </section>
+
+  <section id="skills">
+    <h2>Skills</h2>
+    <p class="intro">The tools I use, rated honestly out of 5.</p>
+    <div class="skills" id="skillGrid"></div>
+  </section>
+
+  <section id="about">
+    <div class="about">
+      <h2>About</h2>
+      <div>
+        <p>I'm Bobby, a Durban-based motion graphic artist who started in 2D design and is now moving deeper into 3D. I like work that explains something clearly and still has personality.</p>
+        <p>I also run YStudios, a short-form tech channel fronted by two characters, Yin and Yang, that I'm designing and animating myself.</p>
+        <ul class="facts">
+          <li><span>Based in</span>Durban, South Africa</li>
+          <li><span>Focus</span>Motion graphics, 3D characters, video editing</li>
+          <li><span>Channel</span>YStudios: tech reviews, tips and comedy</li>
+          <li><span>Off the clock</span>Drawing, cooking and gaming (Apex Legends as daydreamz)</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+  </main>
+</div>
+
+<footer id="contact">
+  <div class="wrap">
+    <h2>Let's make something move</h2>
+    <p>Open to studio roles, freelance motion work and collaborations. The quickest way to reach me is through GitHub.</p>
+    <div class="btns"><a class="btn solid" href="https://github.com/Bobby001za">github.com/Bobby001za</a></div>
+    <div class="small">© 2026 Bobby Yang · Durban</div>
+  </div>
+</footer>
+
+<script>
+/* ---------- content: edit these lists to update the site ---------- */
+const CHAPTERS=[["Search",0,8,"#3B4A8C"],["Hello",8,12,"#5A47A8"],["Name",12,20,"#2F6E9B"],["Durban",20,26,"#0E7C86"],["Skills",26,46,"#6D4AA8"],["Hobbies",46,51,"#2F6E9B"],["Portfolio",51,60,"#3B4A8C"]];
+
+const WORK=[
+  {title:"How to make Buldak noodles",video:"buldak",text:"A 42-second illustrated how-to in eight shots: side views, top-down pans, timers and a spice meter, cut to an original cooking-show track with sound effects for every pour, sizzle and ding.",tags:["Explainer","Illustration","Original score","2026"]},
+  {title:"Profile intro, retro cut",video:"retro",text:"My profile intro rebuilt as an 80s synthwave piece: CRT power-on, a pixel search window, a neon Durban skyline with the Moses Mabhida arch, and a game-style stats screen for my tools.",tags:["Kinetic type","Synthwave","Original score","2026"]},
+  {title:"YouTube action bar overlay",video:"ytbar",text:"A realistic YouTube-style like and subscribe bar that slides into the bottom of a video. The thumb launches out in 3D and slams back with a shockwave. Delivered with a transparent version for editing.",tags:["UI motion","Overlay","Transparent export","2026"]},
+  {title:"Like and subscribe, dark 3D card",video:"likesub",text:"A dark-mode call to action on a tilted 3D card: the like bursts, subscribe flips to subscribed and the bell rings.",tags:["UI motion","3D","2026"]},
+  {title:"Button types in 3D",video:"buttons",text:"A motion study of seven web button types, each with real extruded depth and a cursor showing hover, press and state changes.",tags:["UI motion","Design system","2026"]}
+];
+
+/* swap "img" for a file name in assets/img once you have a render */
+const THREE_D=[
+  {title:"Yin and Yang",img:"",text:"The two hosts of YStudios. Yin buys everything and tests it; Yang quietly fixes it all."},
+  {title:"Low-poly anime girl",img:"",text:"An early-2000s console-style character, textured, rigged and ready to animate."},
+  {title:"Neon gas station",img:"",text:"A rainy cyberpunk scene built around a gas station and billboard-covered towers."}
+];
+
+const SKILLS=[
+  ["Motion and 3D",[["After Effects",4],["CapCut",3.5],["Mixamo",3],["Blender",2.5]]],
+  ["Design",[["Photoshop",4.5],["Illustrator",4],["Figma",3.5],["InDesign",3.5]]],
+  ["AI and automation",[["Claude AI",4],["ElevenLabs",3],["Meshy",3],["Zapier",3]]]
+];
+
+/* ---------- render ---------- */
+const $=id=>document.getElementById(id);
+const reel=$('reel'),track=$('track'),head=$('head');
+const total=60;
+CHAPTERS.forEach(([n,a,b,c])=>{const el=document.createElement('button');el.className='clip';el.textContent=n;el.style.setProperty('--d',b-a);el.style.setProperty('--c',c);
+  el.setAttribute('aria-label',`Jump to ${n}`);el.onclick=()=>{reel.currentTime=a;reel.play()};track.insertBefore(el,head)});
+const clips=[...track.querySelectorAll('.clip')];
+const fmt=s=>`${String(Math.floor(s/60)).padStart(2,'0')}:${String(Math.floor(s%60)).padStart(2,'0')}`;
+reel.addEventListener('timeupdate',()=>{const t=reel.currentTime;head.style.left=(t/total*100)+'%';$('tc').textContent=`${fmt(t)} / ${fmt(total)}`;
+  const i=CHAPTERS.findIndex(c=>t>=c[1]&&t<c[2]);clips.forEach((c,j)=>c.classList.toggle('on',j===i));$('chap').textContent=i>=0?CHAPTERS[i][0]:''});
+$('pp').onclick=()=>{if(reel.paused){reel.play();$('pp').textContent='❚❚';$('pp').ariaLabel='Pause'}else{reel.pause();$('pp').textContent='▶';$('pp').ariaLabel='Play'}};
+$('snd').onclick=()=>{reel.muted=!reel.muted;$('snd').textContent=reel.muted?'🔇':'🔊';$('snd').ariaLabel=reel.muted?'Turn sound on':'Turn sound off'};
+if(matchMedia('(prefers-reduced-motion: reduce)').matches){reel.removeAttribute('autoplay');reel.pause();$('pp').textContent='▶'}
+
+$('workList').innerHTML=WORK.map(w=>`<article class="piece">
+  <div class="media"><video src="assets/video/${w.video}.mp4" poster="assets/img/${w.video}.jpg" muted loop playsinline preload="none"></video><button class="play">Play</button></div>
+  <div><h3>${w.title}</h3><p>${w.text}</p><ul class="meta">${w.tags.map(t=>`<li>${t}</li>`).join('')}</ul></div></article>`).join('');
+document.querySelectorAll('.piece').forEach(p=>{const v=p.querySelector('video'),b=p.querySelector('.play');
+  b.onclick=()=>{if(v.paused){v.muted=false;v.play();b.textContent='Pause'}else{v.pause();b.textContent='Play'}};
+  p.querySelector('.media').addEventListener('mouseenter',()=>{if(v.paused&&!matchMedia('(prefers-reduced-motion: reduce)').matches){v.muted=true;v.play()}});
+  p.querySelector('.media').addEventListener('mouseleave',()=>{if(v.muted)v.pause()})});
+
+$('grid3').innerHTML=THREE_D.map(d=>`<article>${d.img?`<div class="render"><img src="assets/img/${d.img}" alt="${d.title} render" loading="lazy"></div>`
+  :`<div class="render empty"><div><strong>Render on the way</strong>New Blender render coming soon</div></div>`}<h3>${d.title}</h3><p>${d.text}</p></article>`).join('');
+
+const pips=v=>[0,1,2,3,4].map(i=>`<i class="${v>=i+1?'f':v>=i+.5?'h':''}"></i>`).join('');
+$('skillGrid').innerHTML=SKILLS.map(([g,list])=>`<div><h3>${g}</h3>${list.map(([n,v])=>`<div class="skill"><b>${n}</b><span class="pips" aria-label="${v} out of 5">${pips(v)}<em>${v}</em></span></div>`).join('')}</div>`).join('');
+</script>
+</body>
+</html>
