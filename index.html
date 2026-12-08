@@ -80,9 +80,6 @@ h2{font:800 clamp(40px,6vw,76px)/1 var(--display);font-stretch:80%;letter-spacin
 .grid3 h3{font:700 24px/1.2 var(--display);margin-bottom:6px}
 .grid3 p{color:var(--ink2);font-size:16px}
 
-.stills{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,320px));gap:32px}
-.still img{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:16px;background:var(--frame);box-shadow:0 24px 50px -28px rgba(15,20,38,.7)}
-.still h3{font:700 22px/1.2 var(--display);margin:16px 0 6px}.still p{color:var(--ink2);font-size:16px}
 
 /* skills */
 .skills{display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
@@ -123,7 +120,7 @@ footer .btn.solid{background:#fff;color:var(--ink)}
 <div class="wrap">
   <header>
     <a class="logo" href="#top">Bobby Yang</a>
-    <nav><a href="#work">Motion</a><a href="#3d">3D</a><a href="#stills">Stills</a><a href="#skills">Skills</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+    <nav><a href="#work">Motion</a><a href="#3d">3D</a><a href="#skills">Skills</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
   </header>
 
   <main id="top">
@@ -157,12 +154,6 @@ footer .btn.solid{background:#fff;color:var(--ink)}
     <h2>3D</h2>
     <p class="intro">Characters and scenes I'm building in Blender, with Meshy for base models and Mixamo for rigging and motion.</p>
     <div class="grid3" id="grid3"></div>
-  </section>
-
-  <section id="stills">
-    <h2>Stills</h2>
-    <p class="intro">Design work that doesn't move, or at least not yet.</p>
-    <div class="stills" id="stillGrid"></div>
   </section>
 
   <section id="skills">
@@ -215,10 +206,6 @@ const WORK=[
   {title:"Button types in 3D",video:"buttons",text:"A motion study of seven web button types, each with real extruded depth and a cursor showing hover, press and state changes.",tags:["UI motion","Design system","2026"]}
 ];
 
-const STILLS=[
-  {title:"Purple circuit wallpaper",img:"circuit-wallpaper.jpg",text:"A phone wallpaper of glowing circuit traces and chips, made to match the Circuit eyes animation."}
-];
-
 /* swap "img" for a file name in assets/img once you have a render */
 const THREE_D=[
   {title:"Low-poly anime girl",img:"",text:"An early-2000s console-style character, textured, rigged and ready to animate."},
@@ -255,8 +242,6 @@ document.querySelectorAll('.piece').forEach(p=>{const v=p.querySelector('video')
 
 $('grid3').innerHTML=THREE_D.map(d=>`<article>${d.img?`<div class="render"><img src="assets/img/${d.img}" alt="${d.title} render" loading="lazy"></div>`
   :`<div class="render empty"><div><strong>Render on the way</strong>New Blender render coming soon</div></div>`}<h3>${d.title}</h3><p>${d.text}</p></article>`).join('');
-
-$('stillGrid').innerHTML=STILLS.map(d=>`<figure class="still"><img src="assets/img/${d.img}" alt="${d.title}" loading="lazy"><figcaption><h3>${d.title}</h3><p>${d.text}</p></figcaption></figure>`).join('');
 
 const pips=v=>[0,1,2,3,4].map(i=>`<i class="${v>=i+1?'f':v>=i+.5?'h':''}"></i>`).join('');
 $('skillGrid').innerHTML=SKILLS.map(([g,list])=>`<div><h3>${g}</h3>${list.map(([n,v])=>`<div class="skill"><b>${n}</b><span class="pips" aria-label="${v} out of 5">${pips(v)}<em>${v}</em></span></div>`).join('')}</div>`).join('');
