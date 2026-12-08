@@ -67,6 +67,7 @@ h2{font:800 clamp(40px,6vw,76px)/1 var(--display);font-stretch:80%;letter-spacin
 .piece p{color:var(--ink2);margin-bottom:14px;max-width:46ch}
 .meta{display:flex;flex-wrap:wrap;gap:8px;list-style:none}
 .meta li{font-size:14px;padding:4px 12px;border-radius:999px;background:var(--paper);border:1px solid var(--line)}
+.media.sq{max-width:560px;justify-self:center;width:100%}.media.sq video{aspect-ratio:1/1}
 .play{position:absolute;right:14px;bottom:14px;background:rgba(15,20,38,.75);color:#fff;border:0;border-radius:999px;padding:8px 14px;font:600 13px var(--body);cursor:pointer}
 
 /* 3D */
@@ -78,6 +79,10 @@ h2{font:800 clamp(40px,6vw,76px)/1 var(--display);font-stretch:80%;letter-spacin
 .render.empty strong{display:block;color:#E6E9EE;font:700 20px var(--display);margin-bottom:4px}
 .grid3 h3{font:700 24px/1.2 var(--display);margin-bottom:6px}
 .grid3 p{color:var(--ink2);font-size:16px}
+
+.stills{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,320px));gap:32px}
+.still img{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:16px;background:var(--frame);box-shadow:0 24px 50px -28px rgba(15,20,38,.7)}
+.still h3{font:700 22px/1.2 var(--display);margin:16px 0 6px}.still p{color:var(--ink2);font-size:16px}
 
 /* skills */
 .skills{display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
@@ -118,7 +123,7 @@ footer .btn.solid{background:#fff;color:var(--ink)}
 <div class="wrap">
   <header>
     <a class="logo" href="#top">Bobby Yang</a>
-    <nav><a href="#work">Motion</a><a href="#3d">3D</a><a href="#skills">Skills</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+    <nav><a href="#work">Motion</a><a href="#3d">3D</a><a href="#stills">Stills</a><a href="#skills">Skills</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
   </header>
 
   <main id="top">
@@ -152,6 +157,12 @@ footer .btn.solid{background:#fff;color:var(--ink)}
     <h2>3D</h2>
     <p class="intro">Characters and scenes I'm building in Blender, with Meshy for base models and Mixamo for rigging and motion.</p>
     <div class="grid3" id="grid3"></div>
+  </section>
+
+  <section id="stills">
+    <h2>Stills</h2>
+    <p class="intro">Design work that doesn't move, or at least not yet.</p>
+    <div class="stills" id="stillGrid"></div>
   </section>
 
   <section id="skills">
@@ -192,11 +203,17 @@ footer .btn.solid{background:#fff;color:var(--ink)}
 const CHAPTERS=[["Search",0,8,"#3B4A8C"],["Hello",8,12,"#5A47A8"],["Name",12,20,"#2F6E9B"],["Durban",20,26,"#0E7C86"],["Skills",26,46,"#6D4AA8"],["Hobbies",46,51,"#2F6E9B"],["Portfolio",51,60,"#3B4A8C"]];
 
 const WORK=[
+  {title:"Circuit eyes",video:"circuit",text:"Glowing purple anime eyes open, glance around and close, then burst into circuit traces that spread into a living circuit board. A neon tech intro built around a single striking image.",tags:["Character animation","Glow and particles","Tech intro","2026"]},
+  {title:"RTX 3090 feature callouts",video:"rtx",square:true,text:"Motion graphics added to a product animation of the GeForce RTX 3090: an intro title, callouts that track the cooler, fans and lit logo as the card moves, a spec flash and front and back tags. Product animation by REDXSTUDIO; titles and callouts by me.",tags:["Motion tracking","Product callouts","HUD titles","2026"]},
   {title:"How to make Buldak noodles",video:"buldak",text:"A 42-second illustrated how-to in eight shots: side views, top-down pans, timers and a spice meter, cut to an original cooking-show track with sound effects for every pour, sizzle and ding.",tags:["Explainer","Illustration","Original score","2026"]},
   {title:"Profile intro, retro cut",video:"retro",text:"My profile intro rebuilt as an 80s synthwave piece: CRT power-on, a pixel search window, a neon Durban skyline with the Moses Mabhida arch, and a game-style stats screen for my tools.",tags:["Kinetic type","Synthwave","Original score","2026"]},
   {title:"YouTube action bar overlay",video:"ytbar",text:"A realistic YouTube-style like and subscribe bar that slides into the bottom of a video. The thumb launches out in 3D and slams back with a shockwave. Delivered with a transparent version for editing.",tags:["UI motion","Overlay","Transparent export","2026"]},
   {title:"Like and subscribe, dark 3D card",video:"likesub",text:"A dark-mode call to action on a tilted 3D card: the like bursts, subscribe flips to subscribed and the bell rings.",tags:["UI motion","3D","2026"]},
   {title:"Button types in 3D",video:"buttons",text:"A motion study of seven web button types, each with real extruded depth and a cursor showing hover, press and state changes.",tags:["UI motion","Design system","2026"]}
+];
+
+const STILLS=[
+  {title:"Purple circuit wallpaper",img:"circuit-wallpaper.jpg",text:"A phone wallpaper of glowing circuit traces and chips, made to match the Circuit eyes animation."}
 ];
 
 /* swap "img" for a file name in assets/img once you have a render */
@@ -227,7 +244,7 @@ $('snd').onclick=()=>{reel.muted=!reel.muted;$('snd').textContent=reel.muted?'ðŸ
 if(matchMedia('(prefers-reduced-motion: reduce)').matches){reel.removeAttribute('autoplay');reel.pause();$('pp').textContent='â–¶'}
 
 $('workList').innerHTML=WORK.map(w=>`<article class="piece">
-  <div class="media"><video src="assets/video/${w.video}.mp4" poster="assets/img/${w.video}.jpg" muted loop playsinline preload="none"></video><button class="play">Play</button></div>
+  <div class="media${w.square?' sq':''}"><video src="assets/video/${w.video}.mp4" poster="assets/img/${w.video}.jpg" muted loop playsinline preload="none"></video><button class="play">Play</button></div>
   <div><h3>${w.title}</h3><p>${w.text}</p><ul class="meta">${w.tags.map(t=>`<li>${t}</li>`).join('')}</ul></div></article>`).join('');
 document.querySelectorAll('.piece').forEach(p=>{const v=p.querySelector('video'),b=p.querySelector('.play');
   b.onclick=()=>{if(v.paused){v.muted=false;v.play();b.textContent='Pause'}else{v.pause();b.textContent='Play'}};
@@ -236,6 +253,8 @@ document.querySelectorAll('.piece').forEach(p=>{const v=p.querySelector('video')
 
 $('grid3').innerHTML=THREE_D.map(d=>`<article>${d.img?`<div class="render"><img src="assets/img/${d.img}" alt="${d.title} render" loading="lazy"></div>`
   :`<div class="render empty"><div><strong>Render on the way</strong>New Blender render coming soon</div></div>`}<h3>${d.title}</h3><p>${d.text}</p></article>`).join('');
+
+$('stillGrid').innerHTML=STILLS.map(d=>`<figure class="still"><img src="assets/img/${d.img}" alt="${d.title}" loading="lazy"><figcaption><h3>${d.title}</h3><p>${d.text}</p></figcaption></figure>`).join('');
 
 const pips=v=>[0,1,2,3,4].map(i=>`<i class="${v>=i+1?'f':v>=i+.5?'h':''}"></i>`).join('');
 $('skillGrid').innerHTML=SKILLS.map(([g,list])=>`<div><h3>${g}</h3>${list.map(([n,v])=>`<div class="skill"><b>${n}</b><span class="pips" aria-label="${v} out of 5">${pips(v)}<em>${v}</em></span></div>`).join('')}</div>`).join('');
