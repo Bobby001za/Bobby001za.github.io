@@ -71,7 +71,7 @@ h2{font:800 clamp(40px,6vw,76px)/1 var(--display);font-stretch:80%;letter-spacin
 .play{position:absolute;right:14px;bottom:14px;background:rgba(15,20,38,.75);color:#fff;border:0;border-radius:999px;padding:8px 14px;font:600 13px var(--body);cursor:pointer}
 
 /* 3D */
-.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.grid3{display:grid;grid-template-columns:repeat(2,1fr);gap:32px;max-width:900px}
 .render{aspect-ratio:4/5;border-radius:12px;overflow:hidden;background:var(--frame);position:relative;margin-bottom:16px}
 .render img{width:100%;height:100%;object-fit:cover;display:block}
 .render.empty{display:grid;place-items:center;text-align:center;color:#8C93AD;padding:24px;
@@ -178,13 +178,11 @@ footer .btn.solid{background:#fff;color:var(--ink)}
         <p>I'm Bobby, a motion graphic artist, 3D artist and graphic designer from Durban. Years of design work taught me what makes a frame land: clear hierarchy, honest type, colour with a purpose and timing that feels right.</p>
         <p>Today I put that knowledge to work with AI. It handles the repetitive build work and the first passes, while I make the calls on story, layout, motion and polish. That split lets me ship cleaner work, faster, without giving up the craft.</p>
         <p>Every day I push the workflow a little further, using AI to produce more designs, test more ideas and spend my time on the decisions that matter. That's how I believe it was meant to be used: as a tool in a designer's hands.</p>
-        <p>I also run YStudios, a short-form tech channel fronted by two characters, Yin and Yang, that I'm designing and animating myself.</p>
         <ul class="facts">
           <li><span>Based in</span>Durban, South Africa</li>
           <li><span>Focus</span>Motion graphics, 3D characters, video editing</li>
           <li><span>Workflow</span>Design-led, AI-assisted</li>
           <li><span>Email</span><a href="mailto:yangbobby47@gmail.com">yangbobby47@gmail.com</a></li>
-          <li><span>Channel</span>YStudios: tech reviews, tips and comedy</li>
           <li><span>Off the clock</span>Drawing, cooking and gaming (Apex Legends as daydreamz)</li>
         </ul>
       </div>
@@ -223,7 +221,6 @@ const STILLS=[
 
 /* swap "img" for a file name in assets/img once you have a render */
 const THREE_D=[
-  {title:"Yin and Yang",img:"",text:"The two hosts of YStudios. Yin buys everything and tests it; Yang quietly fixes it all."},
   {title:"Low-poly anime girl",img:"",text:"An early-2000s console-style character, textured, rigged and ready to animate."},
   {title:"Neon gas station",img:"",text:"A rainy cyberpunk scene built around a gas station and billboard-covered towers."}
 ];
