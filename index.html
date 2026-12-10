@@ -16,7 +16,7 @@
   --display:'Chakra Petch',system-ui,sans-serif;--mono:'Share Tech Mono',ui-monospace,monospace;
   --notch:polygon(0 0,calc(100% - 18px) 0,100% 18px,100% 100%,18px 100%,0 calc(100% - 18px))}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;overflow-x:clip}
 body{background:var(--bg);color:var(--txt);font:17px/1.6 var(--display);-webkit-font-smoothing:antialiased;overflow-x:hidden}
 #bg{position:fixed;inset:0;width:100vw;height:100vh;z-index:-2;display:block}
 .fx{position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgba(7,6,13,0) 0%,rgba(7,6,13,.35) 100%)}
@@ -109,6 +109,49 @@ h2 span{color:var(--pink)}
 .card.feature .in{display:grid;grid-template-columns:7fr 5fr}
 .card.feature .body{display:flex;flex-direction:column;justify-content:center;padding:30px}
 
+
+/* folders */
+.ftabs{display:flex;gap:6px;position:relative;z-index:2;margin-bottom:-2px}
+.ftab{--a:var(--cyan);white-space:nowrap;font:600 17px var(--display);letter-spacing:.06em;text-transform:uppercase;color:var(--dim);border:0;cursor:pointer;
+  padding:14px 44px 12px 22px;clip-path:polygon(0 0,calc(100% - 26px) 0,100% 100%,0 100%);
+  background:linear-gradient(var(--a),var(--a)) top/100% 2px no-repeat,rgba(12,9,26,.55);opacity:.75;transition:color .2s,background .3s,opacity .2s,transform .3s}
+.ftab.pink{--a:var(--pink)}
+.ftab span{font:13px var(--mono);margin-left:10px;color:var(--a)}
+.ftab:hover{opacity:1;color:var(--txt)}
+.ftab.on{opacity:1;color:var(--txt);background:linear-gradient(var(--a),var(--a)) top/100% 2px no-repeat,rgba(22,15,48,.92);transform:translateY(2px)}
+.fstage{display:grid;grid-template-columns:minmax(0,1fr);perspective:1800px}
+.folder{grid-area:1/1;min-width:0;--a:var(--cyan);position:relative;padding:26px 0 24px;
+  background:linear-gradient(var(--a),var(--a)) top/100% 2px no-repeat,linear-gradient(180deg,rgba(22,15,48,.92),rgba(9,7,22,.9));backdrop-filter:blur(6px);
+  clip-path:polygon(0 0,100% 0,100% calc(100% - 26px),calc(100% - 26px) 100%,0 100%);transform-origin:50% 100%;
+  transition:transform .75s cubic-bezier(.2,.8,.2,1),opacity .5s,visibility 0s}
+.folder.pink{--a:var(--pink)}
+.folder:not(.on){opacity:0;visibility:hidden;pointer-events:none;transition:transform .55s cubic-bezier(.6,0,.8,.4),opacity .4s,visibility 0s .55s}
+.folder.from-r{transform:translateX(90px) rotateY(-14deg) scale(.96)}
+.folder.from-l{transform:translateX(-90px) rotateY(14deg) scale(.96)}
+.fdesc{display:flex;justify-content:space-between;gap:20px;padding:0 30px 6px;font:14px var(--mono);color:var(--dim);letter-spacing:.04em}
+.fdesc b{color:var(--a);font-weight:400}
+.track2{display:flex;gap:26px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 30px;padding:18px 30px 22px;scrollbar-width:none;scroll-behavior:smooth}
+.track2::-webkit-scrollbar{display:none}
+.track2::after{content:"";flex:0 0 4px}
+.track2 .card{flex:0 0 calc((100% - 26px)/2);scroll-snap-align:start;display:flex}
+.track2 .card .in{width:100%}
+.folder .card{opacity:0;transform:translateY(90px) rotateX(-22deg) scale(.94);transform-origin:50% 100%;
+  transition:opacity .45s ease,transform .8s cubic-bezier(.2,.9,.25,1.05);transition-delay:calc(var(--i)*110ms + 250ms)}
+.folder.open .card{opacity:1;transform:none}
+.fnav{display:flex;align-items:center;gap:16px;padding:0 30px}
+.arr{width:44px;height:44px;border:1px solid var(--a);background:rgba(7,6,13,.6);color:var(--a);font:20px var(--mono);cursor:pointer;flex:none}
+.arr:hover:not(:disabled){background:var(--a);color:var(--bg)}
+.arr:disabled{opacity:.3;cursor:default}
+.bar{flex:1;height:4px;background:rgba(255,255,255,.08);position:relative}
+.bar i{position:absolute;left:0;top:0;bottom:0;background:var(--a);box-shadow:0 0 10px var(--a);transition:left .2s,width .2s}
+.fcount{font:14px var(--mono);color:var(--a);min-width:64px;text-align:right}
+@media (max-width:960px){
+  .ftab{font-size:13px;letter-spacing:.03em;padding:12px 28px 10px 12px}.ftab span{margin-left:6px}
+  .track2{padding:14px 18px 18px;scroll-padding:0 18px;gap:16px}.track2 .card{flex-basis:86%}
+  .fdesc,.fnav{padding-left:18px;padding-right:18px}.fdesc span:last-child{display:none}
+}
+@media (prefers-reduced-motion:reduce){.folder,.folder .card{transition:none;transform:none}.track2{scroll-behavior:auto}}
+
 /* skills */
 .skills{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
 .panel{background:var(--panel);clip-path:var(--notch);padding:26px;position:relative;backdrop-filter:blur(6px)}
@@ -186,7 +229,13 @@ footer{padding:40px 0 60px;font:13px var(--mono);color:var(--dim);letter-spacing
   <section id="work">
     <div class="shead rv"><h2>Motion <span>work</span></h2><span class="mono" id="count"></span></div>
     <p class="intro rv">Recent pieces I directed and built in 2026, using AI tools like Claude to speed up the animation and sound.</p>
-    <div class="grid" id="grid"></div>
+    <div class="folders rv">
+      <div class="ftabs" role="tablist" aria-label="Work folders">
+        <button class="ftab on" role="tab" aria-selected="true" aria-controls="f0" id="t0">Videos<span>05</span></button>
+        <button class="ftab pink" role="tab" aria-selected="false" aria-controls="f1" id="t1" tabindex="-1">Motion designs<span>05</span></button>
+      </div>
+      <div class="fstage" id="fstage"></div>
+    </div>
   </section>
 
   <section id="skills">
@@ -228,16 +277,16 @@ footer{padding:40px 0 60px;font:13px var(--mono);color:var(--dim);letter-spacing
 /* ---------- content ---------- */
 const CHAPTERS=[["Search",0,8],["Hello",8,12],["Name",12,20],["Durban",20,26],["Skills",26,46],["Hobbies",46,51],["Portfolio",51,60]];
 const WORK=[
-  {title:"Circuit eyes",video:"circuit",text:"Glowing purple anime eyes open, glance around and close, then burst into circuit traces that spread into a living circuit board. A neon tech intro built around a single striking image.",tags:["Character animation","Glow and particles","Tech intro","2026"]},
-  {title:"How this edit was made: a CapCut breakdown",video:"breakdown",text:"A two-minute 3D motion breakdown of my own CapCut anime edit. Seven steps unpack how it was built, using real frames and data from the edit: shot selection, cutting on the beat (20 of 30 cuts land on a beat), speed ramps, colour looks, motion-blur transitions, impact hits and layer stacking. Then the full edit plays with its original sound. Anime footage and music belong to their owners; the edit and breakdown are mine.",tags:["CapCut","Edit breakdown","3D motion","Data-driven","2026"]},
-  {title:"Edit like a pro in CapCut",video:"capcut",text:"A 76-second 3D motion explainer that tours nine CapCut tools, from split and trim to beat sync and export. Each tool gets a floating 3D icon and its own live demo inside an animated editor panel, built around a crowd clip and supplied artwork.",tags:["3D motion","UI animation","Explainer","Original score","2026"]},
-  {title:"Prompt engineering with Claude",video:"prompting",text:"A 78-second motion explainer on getting great results from AI, built around the techniques in Anthropic's prompting guide: success criteria, clear briefs, examples, tags, roles, reasoning and chaining. It reflects how I work every day: I know how to brief AI precisely, so it delivers usable results on the first passes and leaves me more time for the design decisions.",tags:["Explainer","Diagram animation","AI workflow","Original score","2026"]},
-  {title:"What studios look for in motion designers",video:"studios",text:"A 78-second editorial explainer on how studios review reels: six points, each with its own animated diagram, from a racing playhead to a slot-machine roll of specialties, ending on a grid of the work that gets people hired.",tags:["Explainer","Kinetic type","Infographics","Original score","2026"]},
-  {title:"RTX 3090 feature callouts",video:"rtx",square:true,text:"Motion graphics added to a product animation of the GeForce RTX 3090: an intro title, callouts that track the cooler, fans and lit logo as the card moves, a spec flash and front and back tags. Product animation by REDXSTUDIO; titles and callouts by me.",tags:["Motion tracking","Product callouts","HUD titles","2026"]},
-  {title:"Profile intro, retro cut",video:"retro",text:"My profile intro rebuilt as an 80s synthwave piece: CRT power-on, a pixel search window, a neon Durban skyline with the Moses Mabhida arch, and a game-style stats screen for my tools.",tags:["Kinetic type","Synthwave","Original score","2026"]},
-  {title:"YouTube action bar overlay",video:"ytbar",text:"A realistic YouTube-style like and subscribe bar that slides into the bottom of a video. The thumb launches out in 3D and slams back with a shockwave. Delivered with a transparent version for editing.",tags:["UI motion","Overlay","Transparent export","2026"]},
-  {title:"Like and subscribe, dark 3D card",video:"likesub",text:"A dark-mode call to action on a tilted 3D card: the like bursts, subscribe flips to subscribed and the bell rings.",tags:["UI motion","3D","2026"]},
-  {title:"Button types in 3D",video:"buttons",text:"A motion study of seven web button types, each with real extruded depth and a cursor showing hover, press and state changes.",tags:["UI motion","Design system","2026"]}
+  {title:"Circuit eyes",video:"circuit",group:1,text:"Glowing purple anime eyes open, glance around and close, then burst into circuit traces that spread into a living circuit board. A neon tech intro built around a single striking image.",tags:["Character animation","Glow and particles","Tech intro","2026"]},
+  {title:"How this edit was made: a CapCut breakdown",video:"breakdown",group:0,text:"A two-minute 3D motion breakdown of my own CapCut anime edit. Seven steps unpack how it was built, using real frames and data from the edit: shot selection, cutting on the beat (20 of 30 cuts land on a beat), speed ramps, colour looks, motion-blur transitions, impact hits and layer stacking. Then the full edit plays with its original sound. Anime footage and music belong to their owners; the edit and breakdown are mine.",tags:["CapCut","Edit breakdown","3D motion","Data-driven","2026"]},
+  {title:"Edit like a pro in CapCut",video:"capcut",group:0,text:"A 76-second 3D motion explainer that tours nine CapCut tools, from split and trim to beat sync and export. Each tool gets a floating 3D icon and its own live demo inside an animated editor panel, built around a crowd clip and supplied artwork.",tags:["3D motion","UI animation","Explainer","Original score","2026"]},
+  {title:"Prompt engineering with Claude",video:"prompting",group:0,text:"A 78-second motion explainer on getting great results from AI, built around the techniques in Anthropic's prompting guide: success criteria, clear briefs, examples, tags, roles, reasoning and chaining. It reflects how I work every day: I know how to brief AI precisely, so it delivers usable results on the first passes and leaves me more time for the design decisions.",tags:["Explainer","Diagram animation","AI workflow","Original score","2026"]},
+  {title:"What studios look for in motion designers",video:"studios",group:0,text:"A 78-second editorial explainer on how studios review reels: six points, each with its own animated diagram, from a racing playhead to a slot-machine roll of specialties, ending on a grid of the work that gets people hired.",tags:["Explainer","Kinetic type","Infographics","Original score","2026"]},
+  {title:"RTX 3090 feature callouts",video:"rtx",group:1,square:true,text:"Motion graphics added to a product animation of the GeForce RTX 3090: an intro title, callouts that track the cooler, fans and lit logo as the card moves, a spec flash and front and back tags. Product animation by REDXSTUDIO; titles and callouts by me.",tags:["Motion tracking","Product callouts","HUD titles","2026"]},
+  {title:"Profile intro, retro cut",video:"retro",group:0,text:"My profile intro rebuilt as an 80s synthwave piece: CRT power-on, a pixel search window, a neon Durban skyline with the Moses Mabhida arch, and a game-style stats screen for my tools.",tags:["Kinetic type","Synthwave","Original score","2026"]},
+  {title:"YouTube action bar overlay",video:"ytbar",group:1,text:"A realistic YouTube-style like and subscribe bar that slides into the bottom of a video. The thumb launches out in 3D and slams back with a shockwave. Delivered with a transparent version for editing.",tags:["UI motion","Overlay","Transparent export","2026"]},
+  {title:"Like and subscribe, dark 3D card",video:"likesub",group:1,text:"A dark-mode call to action on a tilted 3D card: the like bursts, subscribe flips to subscribed and the bell rings.",tags:["UI motion","3D","2026"]},
+  {title:"Button types in 3D",video:"buttons",group:1,text:"A motion study of seven web button types, each with real extruded depth and a cursor showing hover, press and state changes.",tags:["UI motion","Design system","2026"]}
 ];
 const SKILLS=[
   ["Motion and 3D",[["After Effects",4],["CapCut",4],["Mixamo",3],["Blender",2.5]]],
@@ -313,16 +362,40 @@ $('pp').onclick=()=>{if(reel.paused){reel.play();$('pp').textContent='PAUSE'}els
 $('snd').onclick=()=>{reel.muted=!reel.muted;$('snd').textContent=reel.muted?'SOUND OFF':'SOUND ON'};
 if(RM){reel.removeAttribute('autoplay');reel.pause();$('pp').textContent='PLAY'}
 
-/* ---------- work cards ---------- */
+/* ---------- work folders ---------- */
+const FOLDERS=[{name:"Videos",desc:"Explainers, breakdowns and intros",len:"1 to 2 minutes each",cls:""},{name:"Motion designs",desc:"Short loops, overlays and UI motion studies",len:"Under 40 seconds each",cls:"pink"}];
 $('count').textContent=`${String(WORK.length).padStart(2,'0')} FILES`;
-$('grid').innerHTML=WORK.map((w,i)=>`<article class="card rv${i===0?' feature':''}"><div class="in"><div class="holo"></div>
+const cardHTML=(w,i)=>`<article class="card" style="--i:${i}"><div class="in"><div class="holo"></div>
   <div class="media${w.square?' sq':''}"><span class="idx">FILE_${String(i+1).padStart(2,'0')}</span><video src="assets/video/${w.video}.mp4" poster="assets/img/${w.video}.jpg" muted loop playsinline preload="none"></video><button class="play">PLAY ▸</button></div>
-  <div class="body"><h3>${w.title}</h3><p>${w.text}</p><ul class="tags">${w.tags.map(t=>`<li>${t}</li>`).join('')}</ul></div></div></article>`).join('');
+  <div class="body"><h3>${w.title}</h3><p>${w.text}</p><ul class="tags">${w.tags.map(t=>`<li>${t}</li>`).join('')}</ul></div></div></article>`;
+$('fstage').innerHTML=FOLDERS.map((f,k)=>{const items=WORK.filter(w=>w.group===k);return `<div class="folder ${f.cls}${k===0?' on':' from-r'}" id="f${k}" role="tabpanel" aria-labelledby="t${k}">
+  <div class="fdesc"><span><b>//</b> ${f.desc}</span><span>${f.len}</span></div>
+  <div class="track2">${items.map(cardHTML).join('')}</div>
+  <div class="fnav"><button class="arr prev" aria-label="Previous">‹</button><div class="bar"><i></i></div><span class="fcount"></span><button class="arr next" aria-label="Next">›</button></div></div>`}).join('');
 document.querySelectorAll('.card').forEach(c=>{const inn=c.querySelector('.in'),v=c.querySelector('video'),b=c.querySelector('.play');
   c.addEventListener('mousemove',e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;if(!RM)inn.style.transform=`rotateY(${(x-.5)*8}deg) rotateX(${(.5-y)*6}deg)`;inn.style.setProperty('--mx',x*100+'%');inn.style.setProperty('--my',y*100+'%')});
   c.addEventListener('mouseleave',()=>{inn.style.transform='';if(v.muted)v.pause()});
   c.querySelector('.media').addEventListener('mouseenter',()=>{if(v.paused&&!RM){v.muted=true;v.play()}});
   b.onclick=()=>{if(v.paused||v.muted){v.muted=false;v.play();b.textContent='PAUSE ❚❚'}else{v.pause();b.textContent='PLAY ▸'}}});
+const folders=[...document.querySelectorAll('.folder')],tabs=[...document.querySelectorAll('.ftab')];
+folders.forEach(f=>{const tr=f.querySelector('.track2'),cards=[...tr.children].filter(c=>c.classList.contains('card')),bar=f.querySelector('.bar i'),cnt=f.querySelector('.fcount'),pv=f.querySelector('.prev'),nx=f.querySelector('.next');
+  const step=()=>cards[1]?cards[1].offsetLeft-cards[0].offsetLeft:tr.clientWidth;
+  const upd=()=>{const max=tr.scrollWidth-tr.clientWidth,vis=Math.max(1,Math.round(tr.clientWidth/step())),first=Math.round(tr.scrollLeft/step());
+    bar.style.width=Math.min(100,vis/cards.length*100)+'%';bar.style.left=(max>0?tr.scrollLeft/max:0)*(100-Math.min(100,vis/cards.length*100))+'%';
+    const a=Math.min(first+1,cards.length),z=Math.min(first+vis,cards.length);cnt.textContent=(vis>1?`${String(a).padStart(2,'0')}-${String(z).padStart(2,'0')}`:String(a).padStart(2,'0'))+` / ${String(cards.length).padStart(2,'0')}`;
+    pv.disabled=tr.scrollLeft<4;nx.disabled=tr.scrollLeft>max-4};
+  pv.onclick=()=>tr.scrollBy({left:-step()});nx.onclick=()=>tr.scrollBy({left:step()});
+  tr.addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);f.upd=upd;upd()});
+let curF=0;
+function openFolder(k){if(k===curF)return;const old=folders[curF],nu=folders[k],dir=k>curF;
+  old.querySelectorAll('video').forEach(v=>{v.pause();v.muted=true});old.querySelectorAll('.play').forEach(b=>b.textContent='PLAY ▸');
+  old.classList.remove('on','open');old.classList.add(dir?'from-l':'from-r');
+  nu.classList.remove('from-l','from-r','open');nu.classList.add(dir?'from-r':'from-l');void nu.offsetWidth;
+  nu.classList.remove('from-l','from-r');nu.classList.add('on');nu.querySelector('.track2').scrollLeft=0;
+  setTimeout(()=>{nu.classList.add('open');nu.upd()},RM?0:180);
+  tabs.forEach((t,j)=>{t.classList.toggle('on',j===k);t.setAttribute('aria-selected',j===k);t.tabIndex=j===k?0:-1});curF=k}
+tabs.forEach((t,j)=>{t.onclick=()=>openFolder(j);t.onkeydown=e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const n=(j+(e.key==='ArrowRight'?1:tabs.length-1))%tabs.length;openFolder(n);tabs[n].focus()}}});
+new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){folders[curF].classList.add('open');o.disconnect()}}),{threshold:.15}).observe($('fstage'));
 
 /* ---------- skills ---------- */
 $('sk').innerHTML=SKILLS.map(([g,l])=>`<div class="panel rv"><h3>${g}</h3>${l.map(([n,v])=>`<div class="sk"><div class="row">${n}<span>${v.toFixed(1)}</span></div><div class="seg" aria-label="${v} out of 5">${[...Array(10)].map((_,i)=>`<i class="${i<v*2?'f':''}"></i>`).join('')}</div></div>`).join('')}</div>`).join('');
