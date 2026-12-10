@@ -120,7 +120,7 @@ footer .btn.solid{background:#fff;color:var(--ink)}
 <div class="wrap">
   <header>
     <a class="logo" href="#top">Bobby Yang</a>
-    <nav><a href="#work">Motion</a><a href="#3d">3D</a><a href="#skills">Skills</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+    <nav><a href="#work">Motion</a><a href="#skills">Skills</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
   </header>
 
   <main id="top">
@@ -148,12 +148,6 @@ footer .btn.solid{background:#fff;color:var(--ink)}
     <h2>Motion</h2>
     <p class="intro">Recent pieces I directed and built in 2026, using AI tools like Claude to speed up the animation and sound.</p>
     <div class="work" id="workList"></div>
-  </section>
-
-  <section id="3d">
-    <h2>3D</h2>
-    <p class="intro">Characters and scenes I'm building in Blender, with Meshy for base models and Mixamo for rigging and motion.</p>
-    <div class="grid3" id="grid3"></div>
   </section>
 
   <section id="skills">
@@ -209,12 +203,6 @@ const WORK=[
   {title:"Button types in 3D",video:"buttons",text:"A motion study of seven web button types, each with real extruded depth and a cursor showing hover, press and state changes.",tags:["UI motion","Design system","2026"]}
 ];
 
-/* swap "img" for a file name in assets/img once you have a render */
-const THREE_D=[
-  {title:"Low-poly anime girl",img:"",text:"An early-2000s console-style character, textured, rigged and ready to animate."},
-  {title:"Neon gas station",img:"",text:"A rainy cyberpunk scene built around a gas station and billboard-covered towers."}
-];
-
 const SKILLS=[
   ["Motion and 3D",[["After Effects",4],["CapCut",4],["Mixamo",3],["Blender",2.5]]],
   ["Design",[["Photoshop",4.5],["Illustrator",4],["Figma",3.5],["InDesign",3.5]]],
@@ -242,9 +230,6 @@ document.querySelectorAll('.piece').forEach(p=>{const v=p.querySelector('video')
   b.onclick=()=>{if(v.paused){v.muted=false;v.play();b.textContent='Pause'}else{v.pause();b.textContent='Play'}};
   p.querySelector('.media').addEventListener('mouseenter',()=>{if(v.paused&&!matchMedia('(prefers-reduced-motion: reduce)').matches){v.muted=true;v.play()}});
   p.querySelector('.media').addEventListener('mouseleave',()=>{if(v.muted)v.pause()})});
-
-$('grid3').innerHTML=THREE_D.map(d=>`<article>${d.img?`<div class="render"><img src="assets/img/${d.img}" alt="${d.title} render" loading="lazy"></div>`
-  :`<div class="render empty"><div><strong>Render on the way</strong>New Blender render coming soon</div></div>`}<h3>${d.title}</h3><p>${d.text}</p></article>`).join('');
 
 const pips=v=>[0,1,2,3,4].map(i=>`<i class="${v>=i+1?'f':v>=i+.5?'h':''}"></i>`).join('');
 $('skillGrid').innerHTML=SKILLS.map(([g,list])=>`<div><h3>${g}</h3>${list.map(([n,v])=>`<div class="skill"><b>${n}</b><span class="pips" aria-label="${v} out of 5">${pips(v)}<em>${v}</em></span></div>`).join('')}</div>`).join('');
