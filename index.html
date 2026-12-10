@@ -225,6 +225,9 @@ html.light .cform input,html.light .cform select,html.light .cform textarea{back
 html.light .cform input:focus,html.light .cform select:focus,html.light .cform textarea:focus{box-shadow:0 0 0 3px rgba(0,145,184,.18)}
 html.light .fstatus.ok{color:#0a8f55}html.light .fstatus.err{color:#c4123f}
 @media (max-width:960px){.cgrid{grid-template-columns:1fr}.cform .two{grid-template-columns:1fr}.direct,.cform{padding:22px}}
+.cvbtn{display:flex;justify-content:center;width:100%;margin-top:8px}
+.cvbtn svg{width:18px;height:18px}
+.cvnote{font:500 13px var(--body);color:var(--mute);text-align:center;margin:8px 0 6px}
 /* theme switch wave */
 ::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
 ::view-transition-new(root){z-index:2}
@@ -347,6 +350,8 @@ html.light .avail b{background:#0FB872;box-shadow:0 0 0 4px rgba(15,184,114,.15)
         <h3>Reach me directly</h3>
         <a class="clink" href="mailto:yangbobby47@gmail.com"><span class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3.5 7l8.5 6 8.5-6"/></svg></span><span><b>Email</b><span>yangbobby47@gmail.com</span></span></a>
         <a class="clink" href="https://wa.me/27672353742?text=Hi%20Bobby%2C%20I%20saw%20your%20portfolio%20and%20" target="_blank" rel="noopener"><span class="ci wa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5l1.3-3.6A8 8 0 1 1 8.4 19z"/><path d="M9 10.5c.4 1.8 1.8 3.3 3.7 3.9"/></svg></span><span><b>WhatsApp</b><span>+27 67 235 3742</span></span></a>
+        <a class="pill solid cvbtn" href="assets/Bobby_Yang_CV.pdf" download="Bobby_Yang_CV.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg>Download my CV</a>
+        <p class="cvnote">One page PDF, updated 2026</p>
         <div class="socials"><a class="pill ghost sm" href="https://www.tiktok.com/@daydreamz_za" target="_blank" rel="noopener">TikTok</a><a class="pill ghost sm" href="https://github.com/Bobby001za" target="_blank" rel="noopener">GitHub</a></div>
       </div>
       <form class="cform glass rv" id="cform" action="https://formsubmit.co/yangbobby47@gmail.com" method="POST">
