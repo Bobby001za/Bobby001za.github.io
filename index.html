@@ -329,8 +329,17 @@ float phone(vec3 p){
   if(p.x>0.){vec3 cb=q-vec3(w*.7,h*.3,-dd-.012);d=min(d,rbox(cb,vec3(.075,.18,.016),.05));
     for(int i=0;i<3;i++){d=min(d,length(cb-vec3(0.,.11-float(i)*.11,-.012))-.042);}}
   return d;}
-float shp(float i,vec3 p){if(i<.5||i>3.5)return length(p)-.95;if(i<1.5)return gpu(p);if(i<2.5)return ctrl(p);return phone(p);}
-float gp(float i){return (i<.5||i>3.5)?.055:(i<1.5?.006:(i<2.5?.012:.004));}
+float laptop(vec3 p){
+  p.y+=.22;p.yz*=rot(-.38);
+  float d=rbox(p-vec3(0.,-.35,0.),vec3(.95,.034,.64),.03);
+  d=max(d,-rbox(p-vec3(0.,-.31,-.12),vec3(.82,.012,.27),.01));
+  d=max(d,-rbox(p-vec3(0.,-.31,.42),vec3(.24,.006,.14),.02));
+  d=min(d,rbox(p-vec3(0.,-.34,-.69),vec3(.72,.045,.07),.02));
+  vec3 lp=p-vec3(0.,-.33,-.6);lp.yz*=rot(.2);
+  d=min(d,rbox(lp-vec3(0.,.6,-.022),vec3(.95,.6,.022),.03));
+  return d;}
+float shp(float i,vec3 p){if(i<.5)return length(p)-.95;if(i<1.5)return gpu(p);if(i<2.5)return ctrl(p);if(i<3.5)return phone(p);return laptop(p);}
+float gp(float i){return i<.5?.055:(i<1.5?.006:(i<2.5?.012:.004));}
 vec3 xf(vec3 p){p/=sc;p.xz*=rot(.55*sin(t*.3)+ms.x*.35);p.yz*=rot(.12*sin(t*.23)-ms.y*.2);return p;}
 vec4 emis(float i,vec3 p){
   if(i>.5&&i<1.5){float e=0.;
@@ -338,7 +347,7 @@ vec4 emis(float i,vec3 p){
     for(int j=0;j<3;j++){float r=length(p.xy-vec2(-.6+.6*float(j),0.));if(p.z>.1)e=max(e,smoothstep(.012,0.,abs(r-.248)));}
     return vec4(pal(t*.2+p.x*.45),e);}
   if(i>2.5&&i<3.5){float th=(3.14159-fa())*.5,w=.56,h=1.22;vec3 q=p;q.x=abs(q.x);q.xz*=rot(-th);
-    float m=step(-.008,q.z)*step(abs(q.x-w*.5),w*.5-.03)*step(abs(q.y),h*.5-.035);
+    float m=step(-.016,q.z)*step(abs(q.x-w*.5),w*.5-.03)*step(abs(q.y),h*.5-.035);
     float X=sign(p.x)*q.x,Y=q.y;
     vec3 c=pal(t*.13+Y*.45+X*.35)*(.55+.2*sin(t*1.4+X*3.+Y*2.));
     vec2 g=vec2(X,Y);vec2 cell=vec2(.13,.15);vec2 id=floor((g-vec2(-.52,-.2))/cell);vec2 lc=mod(g-vec2(-.52,-.2),cell)-cell*.5;
@@ -348,6 +357,18 @@ vec4 emis(float i,vec3 p){
     c*=1.-.85*smoothstep(.05,.0,length(vec2(X-.3,Y-.55)));
     c*=.35+.65*smoothstep(0.,.025,abs(X));
     return vec4(c,m);}
+  if(i>3.5){p.y+=.22;p.yz*=rot(-.38);
+    vec3 lp=p-vec3(0.,-.33,-.6);lp.yz*=rot(.2);
+    float sm=step(-.022,lp.z)*step(abs(lp.x),.9)*step(.06,lp.y)*step(lp.y,1.14);
+    vec3 sc_=mix(vec3(.04,.03,.1),pal(t*.08+lp.x*.25+lp.y*.2),.55+.15*sin(lp.x*2.+t*.6));
+    sc_+=pal(t*.1+.5)*.35*smoothstep(.12,.0,abs(lp.y-.6-.18*sin(lp.x*2.5+t*.8)));
+    vec2 kc=vec2(p.x+.8,p.z+.37);vec2 kg=mod(kc,vec2(.106,.088))-vec2(.053,.044);
+    float km=step(-.33,p.y)*step(abs(p.x),.8)*step(abs(p.z+.12),.25)*(1.-smoothstep(.034,.042,max(abs(kg.x),abs(kg.y)*1.2)));
+    vec3 kcol=pal(floor((p.x+.8)/.4)*.25+t*.12)*.9;
+    float strip=step(.6,p.z)*step(abs(p.y+.35),.02)*step(abs(p.x),.7);
+    float w=max(sm,max(km*.6,strip*.7));
+    vec3 c=sm>.5?sc_:(km>.5?kcol:pal(t*.15+p.x*.4));
+    return vec4(c,w);}
   return vec4(0.);}
 float map(vec3 p){
   p=xf(p);
@@ -401,7 +422,7 @@ void main(){
   const U={};['r','t','ms','sA','sB','k','off','sc','bright'].forEach(n=>U[n]=gl.getUniformLocation(pr,n));
 
   /* where the shape sits for each section: [x,y] in screen units (desktop), phones stay centred */
-  const POS=[[.66,.24],[.52,.04],[-.54,.1],[.52,.1],[.64,.16]];
+  const POS=[[.66,.24],[.52,.04],[-.54,.1],[.52,.1],[.6,-.04]];
   const anchors=['top','work','skills','about','contact'].map(id=>$(id));
   let stops=[];
   function measure(){const max=document.documentElement.scrollHeight-innerHeight;
