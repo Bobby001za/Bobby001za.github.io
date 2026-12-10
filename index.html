@@ -379,6 +379,8 @@ html.light .avail b{background:#0FB872;box-shadow:0 0 0 4px rgba(15,184,114,.15)
 const WORK=[
   {title:"Design for print in Photoshop",video:"print",group:0,text:"A two-and-a-half-minute 3D motion tutorial built around a DayDreamz_ZA brand. A box dieline folds itself into 3D, Smart Objects update a bag mockup live, a label wraps a tube, and the files get print-ready with CMYK, 300 ppi, bleed and PDF/X. Then AI takes the busywork (Generative Expand, data sets, background removal and a script drafted with Claude) while I make the design calls, before the art goes onto a tee and hoodie and the controller logo is built with the pen tool.",tags:["Photoshop","Packaging","Print prep","Apparel","Logo design","AI workflow","Original score","2026"]},
   {title:"Design an app in Figma",video:"figma",group:0,text:"A three-minute 3D motion tutorial that walks through designing RigLab, a concept app that helps you pick PC parts, shows the build in 3D and estimates benchmarks and ratings. It covers frames and layout grids, colour and text styles, a glass recipe, components and variants, all four screens, prototyping with Smart Animate and Dev Mode handoff, then plays the finished prototype on a glass phone.",tags:["Figma","UI design","3D motion","Prototyping","Original score","2026"]},
+  {title:"Kenna G. Gloss logo reveal",video:"kennag",group:1,text:"A logo reveal made in After Effects for Kenna G. Gloss, a lip gloss brand. A plume of smoke rises over a flowing liquid purple background, gathers into a cloud and gives way to the wordmark and the tagline \"Taste the Kenergy\".",tags:["After Effects","Logo reveal","Client work","Brand motion"]},
+  {title:"Krispy Kickz logo animation",video:"krispy",group:1,text:"A clean logo animation made in After Effects for Krispy Kickz, a business that cleans, refreshes and repairs sneakers. Two slash marks snap in, the KRISPY//KICKZ wordmark slides out from between them, then folds back to the line \"Life is too short to wear boring shoes\".",tags:["After Effects","Logo animation","Client work","Brand motion"]},
   {title:"Circuit eyes",video:"circuit",group:1,text:"Glowing purple anime eyes open, glance around and close, then burst into circuit traces that spread into a living circuit board. A neon tech intro built around a single striking image.",tags:["Character animation","Glow and particles","Tech intro","2026"]},
   {title:"How this edit was made: a CapCut breakdown",video:"breakdown",group:0,text:"A two-minute 3D motion breakdown of my own CapCut anime edit. Seven steps unpack how it was built, using real frames and data from the edit: shot selection, cutting on the beat (20 of 30 cuts land on a beat), speed ramps, colour looks, motion-blur transitions, impact hits and layer stacking. Then the full edit plays with its original sound. Anime footage and music belong to their owners; the edit and breakdown are mine.",tags:["CapCut","Edit breakdown","3D motion","Data-driven","2026"]},
   {title:"Edit like a pro in CapCut",video:"capcut",group:0,text:"A 76-second 3D motion explainer that tours nine CapCut tools, from split and trim to beat sync and export. Each tool gets a floating 3D icon and its own live demo inside an animated editor panel, built around a crowd clip and supplied artwork.",tags:["3D motion","UI animation","Explainer","Original score","2026"]},
@@ -397,7 +399,7 @@ const SKILLS=[
 ];
 
 const CHAPTERS=[["Search",0,8],["Hello",8,12],["Name",12,20],["Durban",20,26],["Skills",26,46],["Hobbies",46,51],["Portfolio",51,60]];
-const DUR={print:"2:30",figma:"3:00",breakdown:"2:03",capcut:"1:16",prompting:"1:18",studios:"1:18",retro:"0:58",circuit:"0:16",rtx:"0:17",ytbar:"0:07",likesub:"0:10",buttons:"0:39"};
+const DUR={kennag:"0:11",krispy:"0:06",print:"2:30",figma:"3:00",breakdown:"2:03",capcut:"1:16",prompting:"1:18",studios:"1:18",retro:"0:58",circuit:"0:16",rtx:"0:17",ytbar:"0:07",likesub:"0:10",buttons:"0:39"};
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $=id=>document.getElementById(id);
 const ICON={play:'<svg viewBox="0 0 16 16"><path d="M4 2.5v11l9-5.5z"/></svg>',pause:'<svg viewBox="0 0 16 16"><rect x="3" y="2" width="3.5" height="12" rx="1"/><rect x="9.5" y="2" width="3.5" height="12" rx="1"/></svg>',
@@ -603,7 +605,7 @@ const rb=$('reelbox');addEventListener('pointermove',e=>{if(innerWidth<960||RM)r
 /* ---------- work carousels: looping 3D slideshows ---------- */
 $('count').textContent=`${WORK.length} pieces`;
 const ROWS=[{cls:'long',name:'Videos',desc:'Tutorials, explainers, breakdowns and intros, 1 to 3 minutes each',group:0,delay:0},
-            {cls:'short',name:'Motion designs',desc:'Short loops, overlays and UI motion studies, under 40 seconds each',group:1,delay:2100}];
+            {cls:'short',name:'Motion designs',desc:'Client logo animations, loops, overlays and UI motion studies, under 40 seconds each',group:1,delay:2100}];
 const HOLD=4300;
 const desktopPreview=()=>innerWidth>=960&&matchMedia('(pointer:fine)').matches&&!(navigator.connection&&navigator.connection.saveData);
 $('rows').innerHTML=ROWS.map((r,k)=>{const n=WORK.filter(w=>w.group===r.group).length;return `<div class="crow ${r.cls} rv" id="row${k}">
