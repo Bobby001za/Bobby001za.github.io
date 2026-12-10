@@ -247,15 +247,15 @@ html.light .themebtn .sun{opacity:1;transform:none}
 html.light .themebtn .moon{opacity:0;transform:rotate(90deg) scale(.4)}
 body,.glass,.pill,.ib,.tags li,.facts,.chips,.tube,.navlinks a{transition:background-color .5s,color .5s,border-color .5s,box-shadow .5s}
 /* light theme: the light counterpart of every dark colour */
-html.light{--ink:#F3F2F9;--txt:#15121F;--soft:#4B4762;--mute:#6F6B87;--cyan:#0091B8;--pink:#D4109A;--violet:#6B3BFF;
+html.light{--ink:#F3F2F9;--txt:#15121F;--soft:#4B4762;--mute:#6F6B87;--cyan:#0091B8;--pink:#12B04F;--violet:#6B3BFF;
   --glass:linear-gradient(140deg,rgba(255,255,255,.78),rgba(255,255,255,.48) 45%,rgba(255,255,255,.62));
   --edge:rgba(21,18,31,.12);--hi:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(21,18,31,.04);
-  --liquid:linear-gradient(100deg,#0091B8 0%,#6B3BFF 35%,#D4109A 65%,#0091B8 100%)}
+  --liquid:linear-gradient(100deg,#0091B8 0%,#6B3BFF 35%,#12B04F 65%,#0091B8 100%)}
 html.light .glass{box-shadow:var(--hi),0 30px 60px -30px rgba(50,35,110,.28)}
 html.light .grain{opacity:.035}
 html.light .navlinks a:hover{background:rgba(21,18,31,.06)}
 html.light .pill.solid,html.light .chip.on{color:#fff}
-html.light .pill.solid{box-shadow:0 10px 30px -10px rgba(212,16,154,.45),inset 0 1px 0 rgba(255,255,255,.4)}
+html.light .pill.solid{box-shadow:0 10px 30px -10px rgba(18,176,79,.45),inset 0 1px 0 rgba(255,255,255,.4)}
 html.light .pill.ghost{background:rgba(255,255,255,.6)}
 html.light .pill.ghost:hover{background:rgba(255,255,255,.9)}
 html.light .ib{background:rgba(21,18,31,.05)}
@@ -270,7 +270,9 @@ html.light .slide .cap{color:#15121F;text-shadow:0 1px 10px rgba(255,255,255,.9)
 html.light .tags li{background:rgba(21,18,31,.05);border-color:rgba(21,18,31,.08)}
 html.light .timer button::before{background:rgba(21,18,31,.12)}
 html.light .tube{background:rgba(21,18,31,.08);box-shadow:inset 0 1px 2px rgba(21,18,31,.15)}
-html.light .tube i{box-shadow:inset 0 2px 0 rgba(255,255,255,.45),0 0 12px rgba(212,16,154,.3)}
+html.light .glass::after{background:conic-gradient(from var(--ang,0deg),transparent 0 20%,rgba(0,145,184,.9),rgba(18,176,79,.9),transparent 55% 100%)}
+html.light .chipfill{box-shadow:0 6px 18px -6px rgba(18,176,79,.7)}
+html.light .tube i{box-shadow:inset 0 2px 0 rgba(255,255,255,.45),0 0 12px rgba(18,176,79,.35)}
 html.light .facts{background:rgba(255,255,255,.45);border-color:rgba(21,18,31,.08)}
 html.light .avail b{background:#0FB872;box-shadow:0 0 0 4px rgba(15,184,114,.15),0 0 10px #0FB872}
 @media (max-width:960px){.themebtn{top:14px;right:12px;width:46px;height:46px}}
@@ -415,7 +417,7 @@ float smin(float a,float b,float k){float h=clamp(.5+.5*(b-a)/k,0.,1.);return mi
 float cap(vec3 p,vec3 a,vec3 b,float r){vec3 pa=p-a,ba=b-a;float h=clamp(dot(pa,ba)/dot(ba,ba),0.,1.);return length(pa-ba*h)-r;}
 float rbox(vec3 p,vec3 b,float r){vec3 q=abs(p)-b+r;return length(max(q,0.))+min(max(q.x,max(q.y,q.z)),0.)-r;}
 float cylY(vec3 p,float r,float h){vec2 d=abs(vec2(length(p.xz),p.y))-vec2(r,h);return min(max(d.x,d.y),0.)+length(max(d,0.));}
-vec3 pal(float x){x=fract(x)*3.;vec3 c1=vec3(0.,.94,1.),c2=vec3(.55,.36,1.),c3=vec3(1.,.17,.84);
+vec3 pal(float x){x=fract(x)*3.;vec3 c1=vec3(0.,.94,1.),c2=vec3(.55,.36,1.),c3=mix(vec3(1.,.17,.84),vec3(.12,.95,.42),lite);
   return x<1.?mix(c1,c2,x):(x<2.?mix(c2,c3,x-1.):mix(c3,c1,x-2.));}
 float gpu(vec3 p){
   float d=rbox(p,vec3(.92,.28,.12),.05);
@@ -711,7 +713,7 @@ document.querySelectorAll('.rv').forEach(el=>io.observe(el));
     // sparks fly out (light) or specks of light get pulled in (dark)
     const N=22;
     for(let i=0;i<N;i++){const a=i/N*Math.PI*2+Math.random()*.3,dist=140+Math.random()*220,sz=4+Math.random()*6;
-      const c=['#fff','#00F0FF','#FF2BD6','#8B5CFF'][i%4];
+      const c=['#fff','#00F0FF',light?'#2BFF88':'#FF2BD6','#8B5CFF'][i%4];
       const sp=fx(x,y,sz,sz,{background:c,boxShadow:`0 0 12px 3px ${c}`});
       const out=`translate(${Math.cos(a)*dist}px,${Math.sin(a)*dist}px)`;
       const sd=520+Math.random()*180;
