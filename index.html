@@ -182,6 +182,13 @@ footer{padding:30px 0 50px;text-align:center;font:13px var(--body);color:var(--m
   section{padding:90px 0}.shead{grid-template-columns:1fr}.count{display:none}
 }
 
+
+/* theme switch wave */
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+::view-transition-new(root){z-index:2}
+.fxl{position:fixed;left:0;top:0;pointer-events:none;z-index:9999;border-radius:50%;will-change:transform,opacity}
+.themebtn.pop{animation:tbpop .55s cubic-bezier(.3,1.6,.4,1)}
+@keyframes tbpop{0%{transform:scale(1)}30%{transform:scale(.82)}100%{transform:scale(1)}}
 /* theme toggle */
 .themebtn{position:fixed;top:16px;right:20px;z-index:31;width:50px;height:50px;border-radius:50%;cursor:pointer;display:grid;place-items:center;color:var(--txt);padding:0}
 .themebtn svg{width:22px;height:22px;position:absolute;transition:transform .5s cubic-bezier(.5,1.6,.4,1),opacity .3s}
@@ -474,7 +481,7 @@ void main(){
   function target(){const y=scrollY;if(y<=stops[0])return 0;
     for(let i=0;i<stops.length-1;i++)if(y<stops[i+1])return i+ss(.2,.85,(y-stops[i])/(stops[i+1]-stops[i]));return stops.length-1}
   measure();addEventListener('resize',measure);addEventListener('load',measure);setTimeout(measure,1500);
-  let liteCur=0;window.addEventListener('themechange',()=>{if(RM)frame(0)});
+  let liteCur=0,snap=false;window.addEventListener('themechange',()=>{snap=true;if(RM)frame(0)});
   let m=target(),mx=0,my=0,tx=0,ty=0;
   addEventListener('pointermove',e=>{tx=e.clientX/innerWidth*2-1;ty=1-e.clientY/innerHeight*2},{passive:true});
   const mob=()=>innerWidth<960;
@@ -492,7 +499,7 @@ void main(){
       const asp=innerWidth/innerHeight;ox*=Math.min(1,asp/1.6)}
     gl.uniform2f(U.r,cv.width,cv.height);gl.uniform1f(U.t,RM?8:(performance.now()-t0)/1000);gl.uniform2f(U.ms,mx,my);
     gl.uniform1f(U.sA,a);gl.uniform1f(U.sB,b);gl.uniform1f(U.k,k);gl.uniform2f(U.off,ox,oy);
-    gl.uniform1f(U.sc,mob()?.42:.66);gl.uniform1f(U.bright,mob()?.5:.74);const lt=document.documentElement.classList.contains('light')?1:0;liteCur+=RM?lt-liteCur:(lt-liteCur)*.08;gl.uniform1f(U.lite,liteCur);
+    gl.uniform1f(U.sc,mob()?.42:.66);gl.uniform1f(U.bright,mob()?.5:.74);const lt=document.documentElement.classList.contains('light')?1:0;if(snap){liteCur=lt;snap=false}liteCur+=RM?lt-liteCur:(lt-liteCur)*.08;gl.uniform1f(U.lite,liteCur);
     gl.drawArrays(gl.TRIANGLE_STRIP,0,4)}
   frame(0);if(RM)addEventListener('scroll',()=>frame(0),{passive:true});
   window.__goop={get m(){return m},target,stops:()=>stops};
@@ -612,9 +619,37 @@ document.querySelectorAll('.rv').forEach(el=>io.observe(el));
 
 /* ---------- theme toggle: dark by default on every visit ---------- */
 (function(){const b=$('themebtn'),root=document.documentElement,meta=document.querySelector('meta[name="theme-color"]');
-  b.addEventListener('click',()=>{const light=!root.classList.contains('light');root.classList.toggle('light',light);
-    b.setAttribute('aria-pressed',light);b.setAttribute('aria-label',light?'Switch to dark mode':'Switch to light mode');if(meta)meta.content=light?'#F3F2F9':'#07060D';
-    window.dispatchEvent(new Event('themechange'))})})();
+  function apply(light){root.classList.toggle('light',light);b.setAttribute('aria-pressed',light);b.setAttribute('aria-label',light?'Switch to dark mode':'Switch to light mode');
+    if(meta)meta.content=light?'#F3F2F9':'#07060D';window.dispatchEvent(new Event('themechange'))}
+  const fx=(x,y,w,h,st)=>{const d=document.createElement('div');d.className='fxl';Object.assign(d.style,{left:(x-w/2)+'px',top:(y-h/2)+'px',width:w+'px',height:h+'px'},st);document.body.appendChild(d);return d};
+  const kill=(a,d)=>a.finished.then(()=>d.remove()).catch(()=>d.remove());
+  function burst(x,y,R,light,dur,ease){
+    // wavefront ring that travels with the edge of the reveal
+    const ring=fx(x,y,R*2,R*2,light?{boxShadow:'inset 0 0 90px 30px rgba(255,255,255,.95),inset 0 0 160px 40px rgba(0,240,255,.45),0 0 60px 10px rgba(255,255,255,.7)'}
+                                   :{boxShadow:'inset 0 0 110px 40px rgba(7,6,13,.95),inset 0 0 40px 6px rgba(139,92,255,.9),0 0 50px 10px rgba(139,92,255,.5)'});
+    kill(ring.animate([{transform:'scale(0)',opacity:1},{transform:'scale(.85)',opacity:1,offset:.8},{transform:'scale(1)',opacity:0}],{duration:dur,easing:ease}),ring);
+    // core: a flash of light, or a dark core that swallows the button
+    const core=fx(x,y,90,90,{background:light?'radial-gradient(circle,#fff 0%,rgba(255,255,255,.9) 25%,rgba(0,240,255,.5) 50%,transparent 70%)':'radial-gradient(circle,#07060D 0%,#07060D 40%,rgba(139,92,255,.6) 55%,transparent 72%)'});
+    kill(core.animate(light?[{transform:'scale(.2)',opacity:1},{transform:'scale(5)',opacity:.9,offset:.35},{transform:'scale(9)',opacity:0}]
+                           :[{transform:'scale(.2)',opacity:1},{transform:'scale(3.5)',opacity:1,offset:.5},{transform:'scale(5)',opacity:0}],{duration:light?620:820,easing:'cubic-bezier(.2,.8,.2,1)'}),core);
+    // sparks fly out (light) or specks of light get pulled in (dark)
+    const N=light?22:18;
+    for(let i=0;i<N;i++){const a=i/N*Math.PI*2+Math.random()*.3,dist=(light?140:170)+Math.random()*(light?220:120),sz=4+Math.random()*6;
+      const c=['#fff','#00F0FF','#FF2BD6','#8B5CFF'][i%4];
+      const sp=fx(x,y,sz,sz,{background:c,boxShadow:`0 0 12px 3px ${c}`});
+      const out=`translate(${Math.cos(a)*dist}px,${Math.sin(a)*dist}px)`;
+      kill(sp.animate(light?[{transform:'translate(0,0) scale(1)',opacity:1},{transform:out+' scale(.2)',opacity:0}]
+                            :[{transform:out+' scale(1)',opacity:0},{transform:out+' scale(1)',opacity:1,offset:.15},{transform:'translate(0,0) scale(.1)',opacity:0}],
+        {duration:(light?520:700)+Math.random()*220,delay:light?0:Math.random()*120,easing:light?'cubic-bezier(.1,.8,.3,1)':'cubic-bezier(.6,0,.9,.4)'}),sp)}}
+  b.addEventListener('click',()=>{const light=!root.classList.contains('light');
+    const r=b.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+    b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');
+    if(RM){apply(light);return}
+    const dur=light?700:1000,ease=light?'cubic-bezier(.15,.85,.3,1)':'cubic-bezier(.55,0,.25,1)';
+    if(!document.startViewTransition){apply(light);burst(x,y,R,light,dur,ease);return}
+    const vt=document.startViewTransition(()=>apply(light));
+    vt.ready.then(()=>{root.animate({clipPath:[`circle(0px at ${x}px ${y}px)`,`circle(${R}px at ${x}px ${y}px)`]},{duration:dur,easing:ease,pseudoElement:'::view-transition-new(root)'});burst(x,y,R,light,dur,ease)}).catch(()=>{});
+  })})();
 </script>
 </body>
 </html>
