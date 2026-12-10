@@ -253,6 +253,7 @@ footer{padding:30px 0 50px;text-align:center;font:13px var(--body);color:var(--m
 
 <script>
 const WORK=[
+  {title:"Design an app in Figma",video:"figma",group:0,text:"A three-minute 3D motion tutorial that walks through designing RigLab, a concept app that helps you pick PC parts, shows the build in 3D and estimates benchmarks and ratings. It covers frames and layout grids, colour and text styles, a glass recipe, components and variants, all four screens, prototyping with Smart Animate and Dev Mode handoff, then plays the finished prototype on a glass phone.",tags:["Figma","UI design","3D motion","Prototyping","Original score","2026"]},
   {title:"Circuit eyes",video:"circuit",group:1,text:"Glowing purple anime eyes open, glance around and close, then burst into circuit traces that spread into a living circuit board. A neon tech intro built around a single striking image.",tags:["Character animation","Glow and particles","Tech intro","2026"]},
   {title:"How this edit was made: a CapCut breakdown",video:"breakdown",group:0,text:"A two-minute 3D motion breakdown of my own CapCut anime edit. Seven steps unpack how it was built, using real frames and data from the edit: shot selection, cutting on the beat (20 of 30 cuts land on a beat), speed ramps, colour looks, motion-blur transitions, impact hits and layer stacking. Then the full edit plays with its original sound. Anime footage and music belong to their owners; the edit and breakdown are mine.",tags:["CapCut","Edit breakdown","3D motion","Data-driven","2026"]},
   {title:"Edit like a pro in CapCut",video:"capcut",group:0,text:"A 76-second 3D motion explainer that tours nine CapCut tools, from split and trim to beat sync and export. Each tool gets a floating 3D icon and its own live demo inside an animated editor panel, built around a crowd clip and supplied artwork.",tags:["3D motion","UI animation","Explainer","Original score","2026"]},
@@ -271,7 +272,7 @@ const SKILLS=[
 ];
 
 const CHAPTERS=[["Search",0,8],["Hello",8,12],["Name",12,20],["Durban",20,26],["Skills",26,46],["Hobbies",46,51],["Portfolio",51,60]];
-const DUR={breakdown:"2:03",capcut:"1:16",prompting:"1:18",studios:"1:18",retro:"0:58",circuit:"0:16",rtx:"0:17",ytbar:"0:07",likesub:"0:10",buttons:"0:39"};
+const DUR={figma:"3:00",breakdown:"2:03",capcut:"1:16",prompting:"1:18",studios:"1:18",retro:"0:58",circuit:"0:16",rtx:"0:17",ytbar:"0:07",likesub:"0:10",buttons:"0:39"};
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $=id=>document.getElementById(id);
 const ICON={play:'<svg viewBox="0 0 16 16"><path d="M4 2.5v11l9-5.5z"/></svg>',pause:'<svg viewBox="0 0 16 16"><rect x="3" y="2" width="3.5" height="12" rx="1"/><rect x="9.5" y="2" width="3.5" height="12" rx="1"/></svg>',
@@ -443,7 +444,7 @@ const rb=$('reelbox');addEventListener('pointermove',e=>{if(innerWidth<960||RM)r
 
 /* ---------- work carousels: looping 3D slideshows ---------- */
 $('count').textContent=`${WORK.length} pieces`;
-const ROWS=[{cls:'long',name:'Videos',desc:'Explainers, breakdowns and intros, 1 to 2 minutes each',group:0,delay:0},
+const ROWS=[{cls:'long',name:'Videos',desc:'Tutorials, explainers, breakdowns and intros, 1 to 3 minutes each',group:0,delay:0},
             {cls:'short',name:'Motion designs',desc:'Short loops, overlays and UI motion studies, under 40 seconds each',group:1,delay:2100}];
 const HOLD=4300;
 const desktopPreview=()=>innerWidth>=960&&matchMedia('(pointer:fine)').matches&&!(navigator.connection&&navigator.connection.saveData);
