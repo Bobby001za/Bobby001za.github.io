@@ -849,7 +849,10 @@ document.querySelectorAll('.rv').forEach(el=>io.observe(el));
 (function(){const T=[...document.querySelectorAll('.labtabs button')],D={laptop:'A gaming laptop built in Blender. Drag to turn it, open the lid and press the keys.',gpu:'RTX 5090 insides in an original shell. Slide to take it apart, then tap the pieces.',controller:'An original design with pro controller insides. Press, turn and take it apart.'};
 function show(k,f){T.forEach(b=>{const on=b.id==='tab-'+k;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;document.getElementById(b.getAttribute('aria-controls')).hidden=!on;if(on&&f)b.focus()});document.getElementById('labtext').textContent=D[k]}
 T.forEach((b,i)=>{b.onclick=()=>show(b.id.slice(4));b.onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d)show(T[(i+d+T.length)%T.length].id.slice(4),1)}});
-const h=()=>{if(/^#(gpu|laptop|controller)$/.test(location.hash)){show(location.hash.slice(1));document.getElementById('lab').scrollIntoView()}};addEventListener('hashchange',h);h()})();
+const m=()=>/^#(gpu|laptop|controller)$/.test(location.hash),jump=()=>document.getElementById('lab').scrollIntoView({behavior:'instant'}),h=()=>{if(m()){show(location.hash.slice(1));jump()}};
+/* direct links: land on the model straight away, and again once fonts and images have settled, unless the visitor has moved */
+let moved=false;['wheel','touchstart','keydown','pointerdown'].forEach(e=>addEventListener(e,()=>{moved=true},{once:true,passive:true}));
+addEventListener('hashchange',h);h();if(m())[['DOMContentLoaded',0],['load',0],['load',600]].forEach(([e,t])=>addEventListener(e,()=>setTimeout(()=>{if(!moved)jump()},t)))})();
 </script>
 <script src="assets/lab/lab.js" defer></script><script src="assets/lab/gpu.js" defer></script><script src="assets/lab/ctl.js" defer></script>
 </body>
