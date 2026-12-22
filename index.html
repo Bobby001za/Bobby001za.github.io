@@ -277,6 +277,34 @@ html.light .facts{background:rgba(255,255,255,.45);border-color:rgba(21,18,31,.0
 html.light .avail b{background:#0FB872;box-shadow:0 0 0 4px rgba(15,184,114,.15),0 0 10px #0FB872}
 @media (max-width:960px){.themebtn{top:14px;right:12px;width:46px;height:46px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.rv,.card{opacity:1;transform:none;filter:none}.panel .tube i{width:var(--w)}}
+
+/* interactive laptop */
+.lab{padding:14px;border-radius:30px}
+#labstage{position:relative;height:clamp(440px,66vh,700px);border-radius:20px;overflow:hidden;background:#0a0818}
+#labstage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;outline:none;cursor:grab;touch-action:pan-y;opacity:0;transition:opacity .9s;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+#labstage.ready canvas{opacity:1}
+#labstage canvas:focus-visible{outline:none}
+#labstage:has(canvas:focus-visible)::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 2px var(--cyan);pointer-events:none}
+.labload,.labhint{position:absolute;left:50%;transform:translateX(-50%);font:600 14px var(--body);color:#F1EFFA;padding:9px 18px;border-radius:999px;background:rgba(10,8,20,.6);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);pointer-events:none;white-space:nowrap;transition:opacity .5s}
+.labload{top:50%;margin-top:-20px}#labstage.ready .labload{opacity:0}
+.labhint{bottom:18px;opacity:0}#labstage.ready .labhint{opacity:1}#labstage .labhint.gone{opacity:0}
+.labzoom{position:absolute;right:14px;bottom:14px;display:flex;flex-direction:column;gap:8px}
+.labzoom .ib{background:rgba(10,8,20,.55);border:1px solid rgba(255,255,255,.18);color:#F1EFFA;font:600 20px/1 var(--body);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.labbar{display:grid;grid-template-columns:auto minmax(150px,1fr) minmax(150px,1fr) auto;gap:14px 30px;align-items:center;padding:18px 12px 8px}
+.labviews{display:flex;gap:4px;flex-wrap:wrap}
+.labviews button,.labopt button{font:600 13.5px var(--body);color:var(--soft);background:none;border:1px solid transparent;padding:9px 14px;min-height:40px;border-radius:999px;cursor:pointer;transition:background .2s,color .2s}
+.labviews button:hover,.labopt button:hover{color:var(--txt);background:rgba(255,255,255,.07)}
+.labviews button.on{color:#07060D;background:linear-gradient(100deg,#00F0FF,#8B5CFF)}
+.labopt{display:flex;gap:6px;justify-content:flex-end}.labopt button{border-color:var(--edge);white-space:nowrap}
+.labs{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center;font:600 13.5px var(--body);color:var(--soft)}
+.labs input{-webkit-appearance:none;appearance:none;width:100%;height:32px;background:none;cursor:pointer;--p:50%}
+.labs input::-webkit-slider-runnable-track{height:5px;border-radius:5px;background:linear-gradient(90deg,#00F0FF,#8B5CFF) 0/var(--p) 100% no-repeat,rgba(139,130,180,.28)}
+.labs input::-moz-range-track{height:5px;border-radius:5px;background:rgba(139,130,180,.28)}.labs input::-moz-range-progress{height:5px;border-radius:5px;background:linear-gradient(90deg,#00F0FF,#8B5CFF)}
+.labs input::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;margin-top:-8.5px;border-radius:50%;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.45)}
+.labs input::-moz-range-thumb{width:22px;height:22px;border:0;border-radius:50%;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.45)}
+html.light .labviews button:hover,html.light .labopt button:hover{background:rgba(20,10,50,.07)}
+@media(max-width:1180px){.labbar{grid-template-columns:1fr 1fr}.labviews,.labopt{grid-column:1/-1;justify-content:center}}
+@media(max-width:640px){.labhint{bottom:auto;top:14px;font-size:13px}.lab{padding:8px;border-radius:26px}#labstage{height:min(108vw,64vh)}.labbar{grid-template-columns:1fr;gap:8px;padding:14px 10px 10px}.labviews{display:grid;grid-template-columns:repeat(3,1fr)}.labopt button{flex:1}.labs{grid-template-columns:52px 1fr}}
 </style>
 </head>
 <body>
@@ -289,7 +317,7 @@ html.light .avail b{background:#0FB872;box-shadow:0 0 0 4px rgba(15,184,114,.15)
 </button>
 <nav><div class="navbar glass">
   <a class="brand" href="#top"><i></i>Bobby Yang</a>
-  <div class="navlinks"><a href="#work">Work</a><a href="#skills">Skills</a><a href="#about">About</a></div>
+  <div class="navlinks"><a href="#work">Work</a><a href="#lab">3D</a><a href="#skills">Skills</a><a href="#about">About</a></div>
   <a class="pill solid sm" href="#contact">Contact</a>
 </div></nav>
 
@@ -317,6 +345,23 @@ html.light .avail b{background:#0FB872;box-shadow:0 0 0 4px rgba(15,184,114,.15)
   <section id="work">
     <div class="shead rv"><h2>Motion work</h2><p>Pieces I directed and built in 2026, using AI tools like Claude to speed up the animation and sound.</p><span class="count" id="count"></span></div>
     <div id="rows"></div>
+  </section>
+
+  <section id="lab">
+    <div class="shead rv"><h2>Take it for a spin</h2><p>A gaming laptop built in Blender, running live in your browser. Drag to turn it, slide the angle, open the lid and press the keys.</p></div>
+    <div class="lab glass rv">
+      <div id="labstage">
+        <canvas tabindex="0" role="application" aria-label="Interactive 3D gaming laptop on an office desk. Drag to turn it. Click it, then type on your keyboard to press its keys."></canvas>
+        <span class="labload">Loading 3D</span><span class="labhint">Drag to turn it, tap the keys to type</span>
+        <div class="labzoom"><button class="ib" id="labin" aria-label="Zoom in">+</button><button class="ib" id="labout" aria-label="Zoom out">&minus;</button></div>
+      </div>
+      <div class="labbar">
+        <div class="labviews" role="group" aria-label="Views"><button data-view="front">Front</button><button data-view="keys">Keys</button><button data-view="side">Side</button><button data-view="back">Back</button><button data-view="lid">Lid</button><button data-view="under">Underside</button></div>
+        <label class="labs">Angle<input type="range" id="labangle" min="3" max="88" value="21"></label>
+        <label class="labs">Lid<input type="range" id="lablid" min="0" max="130" value="108"></label>
+        <div class="labopt"><button id="labrgb">Lights: <span>Neon</span></button><button id="labsound" aria-pressed="true"><span>Key sound on</span></button></div>
+      </div>
+    </div>
   </section>
 
   <section id="skills">
@@ -573,7 +618,7 @@ void main(){
   const t0=performance.now();let last=0,vis=true;
   document.addEventListener('visibilitychange',()=>{vis=!document.hidden;if(vis&&!RM)requestAnimationFrame(frame)});
   function frame(now){if(!vis)return;if(!RM)requestAnimationFrame(frame);
-    if(mob()&&now-last<32)return;last=now||0;
+    if((mob()&&now-last<32)||(window.__lab3d&&now-last<120))return;last=now||0;
     const tg=target();m+=RM?tg-m:(tg-m)*.07;if(Math.abs(tg-m)<.0005)m=tg;
     mx+=(tx-mx)*.04;my+=(ty-my)*.04;
     const a=Math.floor(m),b=Math.min(a+1,4),k=m-a;
@@ -750,5 +795,6 @@ document.querySelectorAll('.rv').forEach(el=>io.observe(el));
     catch(err){st.className='fstatus err';st.innerHTML='That didn\'t send. Please email me at <a href="mailto:yangbobby47@gmail.com">yangbobby47@gmail.com</a> or message me on WhatsApp.'}
     finally{btn.disabled=false;btn.textContent='Send message'}})})();
 </script>
+<script src="assets/lab/lab.js" defer></script>
 </body>
 </html>
