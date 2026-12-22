@@ -286,7 +286,7 @@ function targets(){const r=root.getBoundingClientRect();const w=Math.max(2,Math.
 const use=p=>{gl.useProgram(p.p);return p.u},bind=(u,i,t,k)=>{gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(k||gl.TEXTURE_2D,t);gl.uniform1i(u,i)};
 let T=0,last=0,blink=0,lidWas=0;
 function common(u){gl.uniform1f(u.uT,RM?2:T);gl.uniform1f(u.uMode,mode);gl.uniform1f(u.uPower,power);if(u.uR){const f=new Float32Array(32);rip.forEach((r,i)=>{f[i*4]=r[0];f[i*4+1]=r[1];f[i*4+2]=r[2]});gl.uniform4fv(u.uR,f)}}
-function draw(){targets();camera();const th=S.lid*D2,open=Math.min(1,Math.max(0,(S.lid-2)/45)),fl=S.flip,fe=fl*fl*(3-2*fl);
+function draw(){if(root.clientWidth<40)return;targets();camera();const th=S.lid*D2,open=Math.min(1,Math.max(0,(S.lid-2)/45)),fl=S.flip,fe=fl*fl*(3-2*fl);
   const a=-fe*112*D2,c=Math.cos(a),n=Math.sin(a),lift=fe*.185+Math.sin(fe*Math.PI)*.04;const M=new Float32Array([1,0,0,0,0,c,n,0,0,-n,c,0,0,0,lift,1]);
   gl.bindFramebuffer(gl.FRAMEBUFFER,RT.ms);gl.viewport(0,0,W,H);gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);gl.depthMask(true);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
   let u=use(PM);common(u);gl.bindVertexArray(vao);gl.uniformMatrix4fv(u.uVP,false,cam.vp);gl.uniformMatrix4fv(u.uM,false,M);gl.uniform1f(u.uLid,th);gl.uniform2fv(u.uPiv,J.piv);gl.uniform1f(u.uScl,J.scl);gl.uniform4fv(u.uK,press);gl.uniform3fv(u.uCam,cam.e);gl.uniform1f(u.uOpen,open);gl.uniform1f(u.uFlip,fe);

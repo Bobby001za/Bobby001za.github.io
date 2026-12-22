@@ -306,7 +306,7 @@ const use=p=>{gl.useProgram(p.p);return p.u},bind=(u,i,t,k)=>{gl.activeTexture(g
 let T=0,last=0;
 function common(u){gl.uniform1f(u.uT,RM?2:T);gl.uniform1f(u.uMode,mode);gl.uniform1f(u.uLB,SMALL?0:1);bind(u.uEnv,0,env,gl.TEXTURE_CUBE_MAP)}
 const U1=(l,v)=>{if(l)gl.uniform1f(l,v)};
-function draw(){targets();camera();offsets();
+function draw(){if(root.clientWidth<40)return;targets();camera();offsets();
   gl.bindFramebuffer(gl.FRAMEBUFFER,RT.ms);gl.viewport(0,0,W,H);gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);gl.depthMask(true);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
   let u=use(PM);common(u);gl.bindVertexArray(vao);gl.uniformMatrix4fv(u.uVP,false,cam.vp);U1(u.uScl,J.scl);U1(u.uPop,pop);U1(u.uBob,bob);U1(u.uTilt,tilt);gl.uniform3fv(u.uOff,off);gl.uniform4f(u.uFan,fan[0],fan[1],fan[2],0);gl.uniform1i(u.uSel,sel);gl.uniform1i(u.uHov,hov);
   gl.uniform3fv(u.uCam,cam.e);gl.uniform3fv(u.uHit,hit);U1(u.uSelA,selA);U1(u.uSelT,selT);U1(u.uHovA,hovA);U1(u.uE,S.e);U1(u.uDim,1);bind(u.uDec,1,tDec);bind(u.uPcb,2,tPcb);bind(u.uBack,3,tBack);gl.drawElements(gl.TRIANGLES,J.i,gl.UNSIGNED_INT,0);

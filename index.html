@@ -320,10 +320,10 @@ html.light .labtabs button:not([aria-selected=true]):hover{background:rgba(20,10
 .labinfo b{display:block;font:600 16px var(--display);margin-bottom:5px;padding-right:30px}.labinfo p{margin:0;font:500 14.5px/1.5 var(--body);color:#CFCBE2}
 .labinfo div{display:flex;gap:6px;margin:8px 0 0 -10px}.labinfo button{font:600 13.5px var(--body);color:#F1EFFA;background:none;border:0;border-radius:999px;padding:8px 12px;min-height:38px;cursor:pointer}.labinfo button:hover{background:rgba(255,255,255,.1)}
 .labinfo .shut{position:absolute;right:8px;top:8px;width:38px;padding:0;font-size:20px;line-height:1}
-@media(max-width:640px){.labtabs button{flex:1;padding:11px 10px}#gpustage{height:min(124vw,66vh)}.gpuapart{grid-template-columns:auto 1fr;gap:12px}.gpuapart .pill{min-width:126px;padding:9px 12px}.gpurow .labviews,.gpurow .labopt{width:100%}.labinfo{left:8px;bottom:8px;width:calc(100% - 72px);padding:13px 14px 6px}.labinfo p{font-size:13px;line-height:1.38}.labinfo b{font-size:14.5px;margin-bottom:2px}.labinfo div{margin-top:2px}.labzoom{right:8px;bottom:8px}}
+@media(max-width:640px){.labtabs button{flex:1;padding:11px 8px;white-space:nowrap}#gpustage,#ctlstage{height:min(124vw,66vh)}.gpuapart{grid-template-columns:auto 1fr;gap:12px}.gpuapart .pill{min-width:126px;padding:9px 12px}.gpurow .labviews,.gpurow .labopt{width:100%}.labinfo{left:8px;bottom:8px;width:calc(100% - 72px);padding:13px 14px 6px}.labinfo p{font-size:13px;line-height:1.38}.labinfo b{font-size:14.5px;margin-bottom:2px}.labinfo div{margin-top:2px}.labzoom{right:8px;bottom:8px}}
 @media(max-width:960px){.labtabs{grid-column:1;grid-row:auto}}
-@media(max-width:640px){#lab{padding-top:84px}#lab .shead{gap:10px;margin-bottom:14px}#lab .shead h2{font-size:38px}#lab .shead p{font-size:15.5px;line-height:1.5}.labstage,#gpustage{height:clamp(300px,calc(100svh - 440px),124vw)}.labviews,.gpurow .labviews{display:flex;flex-wrap:nowrap;justify-content:space-between;gap:0}.labviews button{padding:9px 9px;font-size:13px}.labbar{padding:10px 6px 6px;gap:4px}.labopt button{min-height:40px;padding:8px 10px}}
-@media(max-width:640px){#gpustage .labzoom{top:8px;bottom:auto}.labinfo{width:calc(100% - 16px);padding:11px 14px 12px}.labinfo b{padding-right:120px;line-height:26px}.labinfo div{position:absolute;right:46px;top:4px;margin:0;gap:0}.labinfo .shut{right:4px;top:4px;width:40px;height:40px;min-height:40px}.labinfo .prev,.labinfo .next{font-size:0;width:40px;height:40px;padding:0}.labinfo .prev::before,.labinfo .next::before{content:"\2039";font:600 24px/1 var(--body)}.labinfo .next::before{content:"\203A"}}
+@media(max-width:640px){#lab{padding-top:84px}#lab .shead{gap:10px;margin-bottom:14px}#lab .shead h2{font-size:38px}#lab .shead p{font-size:15.5px;line-height:1.5}.labstage,#gpustage,#ctlstage{height:clamp(300px,calc(100svh - 440px),124vw)}.labviews,.gpurow .labviews{display:flex;flex-wrap:nowrap;justify-content:space-between;gap:0}.labviews button{padding:9px 9px;font-size:13px}.labbar{padding:10px 6px 6px;gap:4px}.labopt button{min-height:40px;padding:8px 10px}}
+@media(max-width:640px){#gpustage .labzoom,#ctlstage .labzoom{top:8px;bottom:auto}.labinfo{width:calc(100% - 16px);padding:11px 14px 12px}.labinfo b{padding-right:120px;line-height:26px}.labinfo div{position:absolute;right:46px;top:4px;margin:0;gap:0}.labinfo .shut{right:4px;top:4px;width:40px;height:40px;min-height:40px}.labinfo .prev,.labinfo .next{font-size:0;width:40px;height:40px;padding:0}.labinfo .prev::before,.labinfo .next::before{content:"\2039";font:600 24px/1 var(--body)}.labinfo .next::before{content:"\203A"}}
 </style>
 </head>
 <body>
@@ -363,7 +363,7 @@ html.light .labtabs button:not([aria-selected=true]):hover{background:rgba(20,10
 
   <section id="lab">
     <div class="shead rv"><h2>3D work</h2><p id="labtext">A gaming laptop built in Blender. Drag to turn it, open the lid and press the keys.</p>
-    <div class="labtabs" role="tablist" aria-label="3D models"><button role="tab" id="tab-laptop" aria-controls="lab-laptop" aria-selected="true">Laptop</button><button role="tab" id="tab-gpu" aria-controls="lab-gpu" aria-selected="false" tabindex="-1">Graphics card</button></div></div>
+    <div class="labtabs" role="tablist" aria-label="3D models"><button role="tab" id="tab-laptop" aria-controls="lab-laptop" aria-selected="true">Laptop</button><button role="tab" id="tab-gpu" aria-controls="lab-gpu" aria-selected="false" tabindex="-1">Graphics card</button><button role="tab" id="tab-controller" aria-controls="lab-controller" aria-selected="false" tabindex="-1">Controller</button></div></div>
     <div class="lab glass rv" id="lab-laptop" role="tabpanel" aria-labelledby="tab-laptop">
       <div id="labstage" class="labstage">
         <canvas tabindex="0" role="application" aria-label="Interactive 3D gaming laptop on an office desk. Drag to turn it. Click it, then type on your keyboard to press its keys."></canvas>
@@ -389,6 +389,21 @@ html.light .labtabs button:not([aria-selected=true]):hover{background:rgba(20,10
         <div class="gpurow">
           <div class="labviews" role="group" aria-label="Views"><button data-gview="front">Front</button><button data-gview="back">Back</button><button data-gview="top">Top</button><button data-gview="ports">Ports</button><button data-gview="board">Board</button><button data-gview="apart">Apart</button></div>
           <div class="labopt"><button id="gpurgb">Lights: <span>Neon</span></button><button id="gpusound" aria-pressed="true"><span>Sound on</span></button></div>
+        </div>
+      </div>
+    </div>
+    <div class="lab glass" id="lab-controller" role="tabpanel" aria-labelledby="tab-controller" hidden>
+      <div id="ctlstage" class="labstage">
+        <canvas tabindex="0" role="application" aria-label="Interactive 3D game controller floating in front of a monitor. Drag to turn it, press any button, drag the sticks and turn their rings. With the keyboard: W A S D moves the left stick, the arrow keys press the D-pad, J K L I press the face buttons, Enter takes it apart."></canvas>
+        <span class="labload">Loading 3D</span><span class="labhint">Press the buttons, drag the sticks and rings</span>
+        <div class="labinfo" role="status"><b></b><p></p><button class="shut" aria-label="Close">&times;</button><div><button class="prev">Previous</button><button class="next">Next part</button></div></div>
+        <div class="labzoom"><button class="ib" id="ctlin" aria-label="Zoom in">+</button><button class="ib" id="ctlout" aria-label="Zoom out">&minus;</button></div>
+      </div>
+      <div class="labbar gpubar">
+        <div class="gpuapart"><button class="pill solid sm" id="ctlplay">Take it apart</button><label class="labs"><input type="range" id="ctle" min="0" max="100" value="0" aria-label="Take the controller apart"></label></div>
+        <div class="gpurow">
+          <div class="labviews" role="group" aria-label="Views"><button data-cview="front">Front</button><button data-cview="face">Face</button><button data-cview="top">Top</button><button data-cview="back">Back</button><button data-cview="board">Board</button><button data-cview="apart">Apart</button></div>
+          <div class="labopt"><button id="ctlrgb">Lights: <span>Neon</span></button><button id="ctlsound" aria-pressed="true"><span>Clicks on</span></button></div>
         </div>
       </div>
     </div>
@@ -831,11 +846,11 @@ document.querySelectorAll('.rv').forEach(el=>io.observe(el));
     finally{btn.disabled=false;btn.textContent='Send message'}})})();
 </script>
 <script>
-(function(){const T=[...document.querySelectorAll('.labtabs button')],D={laptop:'A gaming laptop built in Blender. Drag to turn it, open the lid and press the keys.',gpu:'RTX 5090 insides in an original shell. Slide to take it apart, then tap the pieces.'};
+(function(){const T=[...document.querySelectorAll('.labtabs button')],D={laptop:'A gaming laptop built in Blender. Drag to turn it, open the lid and press the keys.',gpu:'RTX 5090 insides in an original shell. Slide to take it apart, then tap the pieces.',controller:'An original design with pro controller insides. Press, turn and take it apart.'};
 function show(k,f){T.forEach(b=>{const on=b.id==='tab-'+k;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;document.getElementById(b.getAttribute('aria-controls')).hidden=!on;if(on&&f)b.focus()});document.getElementById('labtext').textContent=D[k]}
 T.forEach((b,i)=>{b.onclick=()=>show(b.id.slice(4));b.onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d)show(T[(i+d+T.length)%T.length].id.slice(4),1)}});
-const h=()=>{if(location.hash==='#gpu'||location.hash==='#laptop'){show(location.hash.slice(1));document.getElementById('lab').scrollIntoView()}};addEventListener('hashchange',h);h()})();
+const h=()=>{if(/^#(gpu|laptop|controller)$/.test(location.hash)){show(location.hash.slice(1));document.getElementById('lab').scrollIntoView()}};addEventListener('hashchange',h);h()})();
 </script>
-<script src="assets/lab/lab.js" defer></script><script src="assets/lab/gpu.js" defer></script>
+<script src="assets/lab/lab.js" defer></script><script src="assets/lab/gpu.js" defer></script><script src="assets/lab/ctl.js" defer></script>
 </body>
 </html>
