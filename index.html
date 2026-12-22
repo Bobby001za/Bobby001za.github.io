@@ -278,16 +278,16 @@ html.light .avail b{background:#0FB872;box-shadow:0 0 0 4px rgba(15,184,114,.15)
 @media (max-width:960px){.themebtn{top:14px;right:12px;width:46px;height:46px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.rv,.card{opacity:1;transform:none;filter:none}.panel .tube i{width:var(--w)}}
 
-/* interactive laptop */
+/* interactive 3D models */
 .lab{padding:14px;border-radius:30px}
-#labstage{position:relative;height:clamp(440px,66vh,700px);border-radius:20px;overflow:hidden;background:#0a0818}
-#labstage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;outline:none;cursor:grab;touch-action:pan-y;opacity:0;transition:opacity .9s;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
-#labstage.ready canvas{opacity:1}
-#labstage canvas:focus-visible{outline:none}
-#labstage:has(canvas:focus-visible)::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 2px var(--cyan);pointer-events:none}
+.labstage{position:relative;height:clamp(440px,66vh,700px);border-radius:20px;overflow:hidden;background:#0a0818}
+.labstage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;outline:none;cursor:grab;touch-action:pan-y;opacity:0;transition:opacity .9s;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+.labstage.ready canvas{opacity:1}
+.labstage canvas:focus-visible{outline:none}
+.labstage:has(canvas:focus-visible)::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 2px var(--cyan);pointer-events:none}
 .labload,.labhint{position:absolute;left:50%;transform:translateX(-50%);font:600 14px var(--body);color:#F1EFFA;padding:9px 18px;border-radius:999px;background:rgba(10,8,20,.6);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);pointer-events:none;white-space:nowrap;transition:opacity .5s}
-.labload{top:50%;margin-top:-20px}#labstage.ready .labload{opacity:0}
-.labhint{bottom:18px;opacity:0}#labstage.ready .labhint{opacity:1}#labstage .labhint.gone{opacity:0}
+.labload{top:50%;margin-top:-20px}.labstage.ready .labload{opacity:0}
+.labhint{bottom:18px;opacity:0}.labstage.ready .labhint{opacity:1}.labstage .labhint.gone{opacity:0}
 .labzoom{position:absolute;right:14px;bottom:14px;display:flex;flex-direction:column;gap:8px}
 .labzoom .ib{background:rgba(10,8,20,.55);border:1px solid rgba(255,255,255,.18);color:#F1EFFA;font:600 20px/1 var(--body);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
 .labbar{display:grid;grid-template-columns:auto minmax(150px,1fr) minmax(150px,1fr) auto;gap:14px 30px;align-items:center;padding:18px 12px 8px}
@@ -304,7 +304,23 @@ html.light .avail b{background:#0FB872;box-shadow:0 0 0 4px rgba(15,184,114,.15)
 .labs input::-moz-range-thumb{width:22px;height:22px;border:0;border-radius:50%;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.45)}
 html.light .labviews button:hover,html.light .labopt button:hover{background:rgba(20,10,50,.07)}
 @media(max-width:1180px){.labbar{grid-template-columns:1fr 1fr}.labviews,.labopt{grid-column:1/-1;justify-content:center}}
-@media(max-width:640px){.labhint{bottom:auto;top:14px;font-size:13px}.lab{padding:8px;border-radius:26px}#labstage{height:min(108vw,64vh)}.labbar{grid-template-columns:1fr;gap:8px;padding:14px 10px 10px}.labviews{display:grid;grid-template-columns:repeat(3,1fr)}.labopt button{flex:1}.labs{grid-template-columns:52px 1fr}}
+@media(max-width:640px){.labhint{bottom:auto;top:14px;font-size:13px}.lab{padding:8px;border-radius:26px}.labstage{height:min(108vw,64vh)}.labbar{grid-template-columns:1fr;gap:8px;padding:14px 10px 10px}.labviews{display:grid;grid-template-columns:repeat(3,1fr)}.labopt button{flex:1}.labs{grid-template-columns:52px 1fr}}
+.labtabs{display:flex;gap:8px;margin:0 0 16px;flex-wrap:wrap}
+.labtabs button{font:600 15px var(--body);color:var(--soft);background:none;border:1px solid var(--edge);padding:11px 22px;min-height:46px;border-radius:999px;cursor:pointer;transition:background .2s,color .2s}
+.labtabs button:hover{color:var(--txt);background:rgba(255,255,255,.07)}.labtabs button[aria-selected=true]{color:#07060D;border-color:transparent;background:linear-gradient(100deg,#00F0FF,#8B5CFF)}
+html.light .labtabs button:not([aria-selected=true]):hover{background:rgba(20,10,50,.07)}
+.lab[hidden]{display:none}.labstage.ptr::after{display:none}
+.gpubar{grid-template-columns:1fr;gap:10px}.gpurow{display:flex;gap:10px 24px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.gpuapart{display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:center}
+.gpuapart .pill{white-space:nowrap;min-width:154px;justify-content:center;cursor:pointer}
+.gpuapart .labs{grid-template-columns:1fr}.gpuapart .labs input{height:40px}.gpuapart .labs input::-webkit-slider-runnable-track{height:8px}.gpuapart .labs input::-moz-range-track,.gpuapart .labs input::-moz-range-progress{height:8px}
+.gpuapart .labs input::-webkit-slider-thumb{width:30px;height:30px;margin-top:-11px}.gpuapart .labs input::-moz-range-thumb{width:30px;height:30px}
+.labinfo{position:absolute;left:14px;bottom:14px;width:min(360px,calc(100% - 86px));padding:16px 18px 12px;border-radius:20px;background:rgba(10,8,20,.72);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);color:#F1EFFA;opacity:0;transform:translateY(10px);pointer-events:none;visibility:hidden;transition:opacity .25s,transform .25s,visibility .25s}
+.labinfo.show{opacity:1;transform:none;pointer-events:auto;visibility:visible}
+.labinfo b{display:block;font:600 16px var(--display);margin-bottom:5px;padding-right:30px}.labinfo p{margin:0;font:500 14.5px/1.5 var(--body);color:#CFCBE2}
+.labinfo div{display:flex;gap:6px;margin:8px 0 0 -10px}.labinfo button{font:600 13.5px var(--body);color:#F1EFFA;background:none;border:0;border-radius:999px;padding:8px 12px;min-height:38px;cursor:pointer}.labinfo button:hover{background:rgba(255,255,255,.1)}
+.labinfo .shut{position:absolute;right:8px;top:8px;width:38px;padding:0;font-size:20px;line-height:1}
+@media(max-width:640px){.labtabs button{flex:1;padding:11px 10px}#gpustage{height:min(124vw,66vh)}.gpuapart{grid-template-columns:1fr;gap:4px}.gpuapart .pill{order:2}.gpurow .labviews,.gpurow .labopt{width:100%}.labinfo{left:8px;bottom:8px;width:calc(100% - 72px);padding:13px 14px 6px}.labinfo p{font-size:13.5px;line-height:1.42}.labzoom{right:8px;bottom:8px}}
 </style>
 </head>
 <body>
@@ -348,9 +364,10 @@ html.light .labviews button:hover,html.light .labopt button:hover{background:rgb
   </section>
 
   <section id="lab">
-    <div class="shead rv"><h2>Take it for a spin</h2><p>A gaming laptop built in Blender, running live in your browser. Drag to turn it, slide the angle, open the lid and press the keys.</p></div>
-    <div class="lab glass rv">
-      <div id="labstage">
+    <div class="shead rv"><h2>Take it for a spin</h2><p id="labtext">3D models built in Blender, running live in your browser. Turn them, open them up and touch the parts.</p></div>
+    <div class="labtabs rv" role="tablist" aria-label="3D models"><button role="tab" id="tab-laptop" aria-controls="lab-laptop" aria-selected="true">Laptop</button><button role="tab" id="tab-gpu" aria-controls="lab-gpu" aria-selected="false" tabindex="-1">Graphics card</button></div>
+    <div class="lab glass rv" id="lab-laptop" role="tabpanel" aria-labelledby="tab-laptop">
+      <div id="labstage" class="labstage">
         <canvas tabindex="0" role="application" aria-label="Interactive 3D gaming laptop on an office desk. Drag to turn it. Click it, then type on your keyboard to press its keys."></canvas>
         <span class="labload">Loading 3D</span><span class="labhint">Drag to turn it, tap the keys to type</span>
         <div class="labzoom"><button class="ib" id="labin" aria-label="Zoom in">+</button><button class="ib" id="labout" aria-label="Zoom out">&minus;</button></div>
@@ -360,6 +377,21 @@ html.light .labviews button:hover,html.light .labopt button:hover{background:rgb
         <label class="labs">Angle<input type="range" id="labangle" min="3" max="88" value="21"></label>
         <label class="labs">Lid<input type="range" id="lablid" min="0" max="130" value="108"></label>
         <div class="labopt"><button id="labrgb">Lights: <span>Neon</span></button><button id="labsound" aria-pressed="true"><span>Key sound on</span></button></div>
+      </div>
+    </div>
+    <div class="lab glass" id="lab-gpu" role="tabpanel" aria-labelledby="tab-gpu" hidden>
+      <div id="gpustage" class="labstage">
+        <canvas tabindex="0" role="application" aria-label="Interactive 3D graphics card floating in an office. Drag or use the arrow keys to turn it, press Enter to take it apart, press N for the next part."></canvas>
+        <span class="labload">Loading 3D</span><span class="labhint">Drag to turn it, tap any part</span>
+        <div class="labinfo" role="status"><b></b><p></p><button class="shut" aria-label="Close">&times;</button><div><button class="prev">Previous</button><button class="next">Next part</button></div></div>
+        <div class="labzoom"><button class="ib" id="gpuin" aria-label="Zoom in">+</button><button class="ib" id="gpuout" aria-label="Zoom out">&minus;</button></div>
+      </div>
+      <div class="labbar gpubar">
+        <div class="gpuapart"><button class="pill solid sm" id="gpuplay">Take it apart</button><label class="labs"><input type="range" id="gpue" min="0" max="100" value="0" aria-label="Take the card apart"></label></div>
+        <div class="gpurow">
+          <div class="labviews" role="group" aria-label="Views"><button data-gview="front">Front</button><button data-gview="back">Back</button><button data-gview="top">Top</button><button data-gview="ports">Ports</button><button data-gview="board">Board</button><button data-gview="apart">Apart</button></div>
+          <div class="labopt"><button id="gpurgb">Lights: <span>Neon</span></button><button id="gpusound" aria-pressed="true"><span>Sound on</span></button></div>
+        </div>
       </div>
     </div>
   </section>
@@ -795,6 +827,12 @@ document.querySelectorAll('.rv').forEach(el=>io.observe(el));
     catch(err){st.className='fstatus err';st.innerHTML='That didn\'t send. Please email me at <a href="mailto:yangbobby47@gmail.com">yangbobby47@gmail.com</a> or message me on WhatsApp.'}
     finally{btn.disabled=false;btn.textContent='Send message'}})})();
 </script>
-<script src="assets/lab/lab.js" defer></script>
+<script>
+(function(){const T=[...document.querySelectorAll('.labtabs button')],D={laptop:'A gaming laptop on the office desk. Drag to turn it, slide the angle, open the lid and press the keys.',gpu:'A graphics card with the insides of an RTX 5090, laid out from teardown photos. The outer shell is an original design. Slide the bar to take it apart, then tap the pieces.'};
+function show(k,f){T.forEach(b=>{const on=b.id==='tab-'+k;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;document.getElementById(b.getAttribute('aria-controls')).hidden=!on;if(on&&f)b.focus()});document.getElementById('labtext').textContent=D[k]}
+T.forEach((b,i)=>{b.onclick=()=>show(b.id.slice(4));b.onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d)show(T[(i+d+T.length)%T.length].id.slice(4),1)}});
+const h=()=>{if(location.hash==='#gpu'||location.hash==='#laptop'){show(location.hash.slice(1));document.getElementById('lab').scrollIntoView()}};addEventListener('hashchange',h);h()})();
+</script>
+<script src="assets/lab/lab.js" defer></script><script src="assets/lab/gpu.js" defer></script>
 </body>
 </html>
