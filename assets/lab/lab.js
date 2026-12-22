@@ -6,7 +6,7 @@ const BASE=root.dataset.base||'assets/lab/',cv=root.querySelector('canvas'),$q=s
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const fail=()=>{root.classList.add('nogl');const l=root.querySelector('.labload');if(l)l.textContent='3D view needs a newer browser'};
 let started=false;
-const lazy=new IntersectionObserver(e=>{if(e.some(x=>x.isIntersecting)&&!started){started=true;lazy.disconnect();start().catch(err=>{console.error(err);fail()})}},{rootMargin:'900px'});
+const lazy=new IntersectionObserver(e=>{if(e.some(x=>x.isIntersecting)&&!started){started=true;lazy.disconnect();start().catch(err=>{console.error(err);fail()})}},{rootMargin:'120px'});
 lazy.observe(root);
 async function start(){
 const gl=cv.getContext('webgl2',{antialias:false,alpha:false,powerPreference:'high-performance'});if(!gl)return fail();

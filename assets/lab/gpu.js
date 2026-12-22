@@ -6,7 +6,7 @@ const BASE=root.dataset.base||'assets/lab/',cv=root.querySelector('canvas'),$q=s
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches,SMALL=innerWidth<700;
 const fail=()=>{const l=root.querySelector('.labload');if(l)l.textContent='3D view needs a newer browser'};
 let started=false;
-const lazy=new IntersectionObserver(e=>{if(e.some(x=>x.isIntersecting)&&!started){started=true;lazy.disconnect();start().catch(err=>{console.error(err);fail()})}},{rootMargin:'500px'});
+const lazy=new IntersectionObserver(e=>{if(e.some(x=>x.isIntersecting)&&!started){started=true;lazy.disconnect();start().catch(err=>{console.error(err);fail()})}},{rootMargin:'120px'});
 lazy.observe(root);
 async function start(){
 const gl=cv.getContext('webgl2',{antialias:false,alpha:false,powerPreference:'high-performance'});if(!gl)return fail();
@@ -321,7 +321,7 @@ function step(dt){T+=dt;const e=r=>RM?1:1-Math.exp(-dt*r);if(!touched&&!RM&&inVi
   S.yaw+=(G.yaw-S.yaw)*e(touched?6:2.2);S.b+=(G.b-S.b)*e(4);for(const k of['pitch','dist'])S[k]+=(G[k]-S[k])*e(5);
   const de=G.e-S.e;if(RM)S.e=G.e;else if(eAnim)S.e+=Math.sign(de)*Math.min(Math.abs(de),dt*.52);else S.e+=de*e(9);if(Math.abs(de)<.001){S.e=G.e;eAnim=false}
   const fz=focus?G.fz:MIDZ();S.fz+=(fz-S.fz)*e(6);
-  sh+=((TALL&&selOn?.34:TALL?.06:0)-sh)*e(4);selT+=dt;selA+=((selOn?1:0)-selA)*e(selOn?9:4);if(!selOn&&selA<.01)sel=0;popV+=(-pop*260-popV*15)*dt;pop+=popV*dt;if(RM)pop=0;
+  sh+=((TALL&&selOn?.24:TALL?.06:0)-sh)*e(4);selT+=dt;selA+=((selOn?1:0)-selA)*e(selOn?9:4);if(!selOn&&selA<.01)sel=0;popV+=(-pop*260-popV*15)*dt;pop+=popV*dt;if(RM)pop=0;
   if(mouse&&!pts.size){const h=pick(...mouse);mouse=null;hovT=h&&h.key?1:0;if(hovT)hov=h.key;cv.style.cursor=hovT?'pointer':'grab'}hovA+=(hovT-hovA)*e(12);
   bob=RM?0:Math.sin(T*1.1)*.0035;tilt=RM?0:Math.sin(T*.8)*.012;air+=(airT-air)*e(3);
   for(let i=0;i<3;i++){fb[i]=Math.max(0,fb[i]-dt*.16);const t=(selOn&&NAME[sel]==='fan1'&&sel===C.fan1+i?17:0)*1+fb[i]*14+1.2*(1-S.e);fv[i]+=(Math.min(t,19)-fv[i])*e(2.2);if(!RM)fan[i]-=fv[i]*dt*(i===1?-1:1)*1}}

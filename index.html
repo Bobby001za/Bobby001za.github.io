@@ -280,7 +280,7 @@ html.light .avail b{background:#0FB872;box-shadow:0 0 0 4px rgba(15,184,114,.15)
 
 /* interactive 3D models */
 .lab{padding:14px;border-radius:30px}
-.labstage{position:relative;height:clamp(440px,66vh,700px);border-radius:20px;overflow:hidden;background:#0a0818}
+.labstage{position:relative;height:clamp(340px,calc(100vh - 440px),700px);border-radius:20px;overflow:hidden;background:#0a0818}
 .labstage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;outline:none;cursor:grab;touch-action:pan-y;opacity:0;transition:opacity .9s;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
 .labstage.ready canvas{opacity:1}
 .labstage canvas:focus-visible{outline:none}
@@ -305,7 +305,7 @@ html.light .avail b{background:#0FB872;box-shadow:0 0 0 4px rgba(15,184,114,.15)
 html.light .labviews button:hover,html.light .labopt button:hover{background:rgba(20,10,50,.07)}
 @media(max-width:1180px){.labbar{grid-template-columns:1fr 1fr}.labviews,.labopt{grid-column:1/-1;justify-content:center}}
 @media(max-width:640px){.labhint{bottom:auto;top:14px;font-size:13px}.lab{padding:8px;border-radius:26px}.labstage{height:min(108vw,64vh)}.labbar{grid-template-columns:1fr;gap:8px;padding:14px 10px 10px}.labviews{display:grid;grid-template-columns:repeat(3,1fr)}.labopt button{flex:1}.labs{grid-template-columns:52px 1fr}}
-.labtabs{display:flex;gap:8px;margin:0 0 16px;flex-wrap:wrap}
+#lab{padding-top:96px}#lab .shead{margin-bottom:22px}#lab .shead p{max-width:62ch}.labtabs{display:flex;gap:8px;flex-wrap:wrap;grid-column:2;grid-row:1/span 2;align-self:end}
 .labtabs button{font:600 15px var(--body);color:var(--soft);background:none;border:1px solid var(--edge);padding:11px 22px;min-height:46px;border-radius:999px;cursor:pointer;transition:background .2s,color .2s}
 .labtabs button:hover{color:var(--txt);background:rgba(255,255,255,.07)}.labtabs button[aria-selected=true]{color:#07060D;border-color:transparent;background:linear-gradient(100deg,#00F0FF,#8B5CFF)}
 html.light .labtabs button:not([aria-selected=true]):hover{background:rgba(20,10,50,.07)}
@@ -320,7 +320,10 @@ html.light .labtabs button:not([aria-selected=true]):hover{background:rgba(20,10
 .labinfo b{display:block;font:600 16px var(--display);margin-bottom:5px;padding-right:30px}.labinfo p{margin:0;font:500 14.5px/1.5 var(--body);color:#CFCBE2}
 .labinfo div{display:flex;gap:6px;margin:8px 0 0 -10px}.labinfo button{font:600 13.5px var(--body);color:#F1EFFA;background:none;border:0;border-radius:999px;padding:8px 12px;min-height:38px;cursor:pointer}.labinfo button:hover{background:rgba(255,255,255,.1)}
 .labinfo .shut{position:absolute;right:8px;top:8px;width:38px;padding:0;font-size:20px;line-height:1}
-@media(max-width:640px){.labtabs button{flex:1;padding:11px 10px}#gpustage{height:min(124vw,66vh)}.gpuapart{grid-template-columns:1fr;gap:4px}.gpuapart .pill{order:2}.gpurow .labviews,.gpurow .labopt{width:100%}.labinfo{left:8px;bottom:8px;width:calc(100% - 72px);padding:13px 14px 6px}.labinfo p{font-size:13.5px;line-height:1.42}.labzoom{right:8px;bottom:8px}}
+@media(max-width:640px){.labtabs button{flex:1;padding:11px 10px}#gpustage{height:min(124vw,66vh)}.gpuapart{grid-template-columns:auto 1fr;gap:12px}.gpuapart .pill{min-width:126px;padding:9px 12px}.gpurow .labviews,.gpurow .labopt{width:100%}.labinfo{left:8px;bottom:8px;width:calc(100% - 72px);padding:13px 14px 6px}.labinfo p{font-size:13px;line-height:1.38}.labinfo b{font-size:14.5px;margin-bottom:2px}.labinfo div{margin-top:2px}.labzoom{right:8px;bottom:8px}}
+@media(max-width:960px){.labtabs{grid-column:1;grid-row:auto}}
+@media(max-width:640px){#lab{padding-top:84px}#lab .shead{gap:10px;margin-bottom:14px}#lab .shead h2{font-size:38px}#lab .shead p{font-size:15.5px;line-height:1.5}.labstage,#gpustage{height:clamp(300px,calc(100svh - 440px),124vw)}.labviews,.gpurow .labviews{display:flex;flex-wrap:nowrap;justify-content:space-between;gap:0}.labviews button{padding:9px 9px;font-size:13px}.labbar{padding:10px 6px 6px;gap:4px}.labopt button{min-height:40px;padding:8px 10px}}
+@media(max-width:640px){#gpustage .labzoom{top:8px;bottom:auto}.labinfo{width:calc(100% - 16px);padding:11px 14px 12px}.labinfo b{padding-right:120px;line-height:26px}.labinfo div{position:absolute;right:46px;top:4px;margin:0;gap:0}.labinfo .shut{right:4px;top:4px;width:40px;height:40px;min-height:40px}.labinfo .prev,.labinfo .next{font-size:0;width:40px;height:40px;padding:0}.labinfo .prev::before,.labinfo .next::before{content:"\2039";font:600 24px/1 var(--body)}.labinfo .next::before{content:"\203A"}}
 </style>
 </head>
 <body>
@@ -333,7 +336,7 @@ html.light .labtabs button:not([aria-selected=true]):hover{background:rgba(20,10
 </button>
 <nav><div class="navbar glass">
   <a class="brand" href="#top"><i></i>Bobby Yang</a>
-  <div class="navlinks"><a href="#work">Work</a><a href="#lab">3D</a><a href="#skills">Skills</a><a href="#about">About</a></div>
+  <div class="navlinks"><a href="#lab">3D</a><a href="#work">Motion</a><a href="#skills">Skills</a><a href="#about">About</a></div>
   <a class="pill solid sm" href="#contact">Contact</a>
 </div></nav>
 
@@ -344,7 +347,7 @@ html.light .labtabs button:not([aria-selected=true]):hover{background:rgba(20,10
       <h1 class="liquid-text"><span>Bobby</span><span>Yang</span></h1>
       <p class="roles">Motion graphics, 3D and graphic design from Durban</p>
       <p class="lede">I pair a design-first eye with AI to deliver cleaner work, faster.</p>
-      <div class="cta"><a class="pill solid" href="#work">See the work</a><a class="pill ghost" href="mailto:yangbobby47@gmail.com">Email me</a></div>
+      <div class="cta"><a class="pill solid" href="#lab">Explore in 3D</a><a class="pill ghost" href="#work">Motion work</a><a class="pill ghost" href="mailto:yangbobby47@gmail.com">Email me</a></div>
     </div>
     <div class="reelwrap"><div class="reel glass" id="reelbox">
       <div class="screen"><video id="reel" src="assets/video/showreel.mp4" poster="assets/img/showreel.jpg" muted autoplay loop playsinline preload="metadata"></video></div>
@@ -358,14 +361,9 @@ html.light .labtabs button:not([aria-selected=true]):hover{background:rgba(20,10
     </div></div>
   </div>
 
-  <section id="work">
-    <div class="shead rv"><h2>Motion work</h2><p>Pieces I directed and built in 2026, using AI tools like Claude to speed up the animation and sound.</p><span class="count" id="count"></span></div>
-    <div id="rows"></div>
-  </section>
-
   <section id="lab">
-    <div class="shead rv"><h2>Take it for a spin</h2><p id="labtext">3D models built in Blender, running live in your browser. Turn them, open them up and touch the parts.</p></div>
-    <div class="labtabs rv" role="tablist" aria-label="3D models"><button role="tab" id="tab-laptop" aria-controls="lab-laptop" aria-selected="true">Laptop</button><button role="tab" id="tab-gpu" aria-controls="lab-gpu" aria-selected="false" tabindex="-1">Graphics card</button></div>
+    <div class="shead rv"><h2>3D work</h2><p id="labtext">A gaming laptop built in Blender. Drag to turn it, open the lid and press the keys.</p>
+    <div class="labtabs" role="tablist" aria-label="3D models"><button role="tab" id="tab-laptop" aria-controls="lab-laptop" aria-selected="true">Laptop</button><button role="tab" id="tab-gpu" aria-controls="lab-gpu" aria-selected="false" tabindex="-1">Graphics card</button></div></div>
     <div class="lab glass rv" id="lab-laptop" role="tabpanel" aria-labelledby="tab-laptop">
       <div id="labstage" class="labstage">
         <canvas tabindex="0" role="application" aria-label="Interactive 3D gaming laptop on an office desk. Drag to turn it. Click it, then type on your keyboard to press its keys."></canvas>
@@ -373,7 +371,7 @@ html.light .labtabs button:not([aria-selected=true]):hover{background:rgba(20,10
         <div class="labzoom"><button class="ib" id="labin" aria-label="Zoom in">+</button><button class="ib" id="labout" aria-label="Zoom out">&minus;</button></div>
       </div>
       <div class="labbar">
-        <div class="labviews" role="group" aria-label="Views"><button data-view="front">Front</button><button data-view="keys">Keys</button><button data-view="side">Side</button><button data-view="back">Back</button><button data-view="lid">Lid</button><button data-view="under">Underside</button></div>
+        <div class="labviews" role="group" aria-label="Views"><button data-view="front">Front</button><button data-view="keys">Keys</button><button data-view="side">Side</button><button data-view="back">Back</button><button data-view="lid">Lid</button><button data-view="under">Under</button></div>
         <label class="labs">Angle<input type="range" id="labangle" min="3" max="88" value="21"></label>
         <label class="labs">Lid<input type="range" id="lablid" min="0" max="130" value="108"></label>
         <div class="labopt"><button id="labrgb">Lights: <span>Neon</span></button><button id="labsound" aria-pressed="true"><span>Key sound on</span></button></div>
@@ -394,6 +392,11 @@ html.light .labtabs button:not([aria-selected=true]):hover{background:rgba(20,10
         </div>
       </div>
     </div>
+  </section>
+
+  <section id="work">
+    <div class="shead rv"><h2>Motion work</h2><p>Pieces I directed and built in 2026, using AI tools like Claude to speed up the animation and sound.</p><span class="count" id="count"></span></div>
+    <div id="rows"></div>
   </section>
 
   <section id="skills">
@@ -828,7 +831,7 @@ document.querySelectorAll('.rv').forEach(el=>io.observe(el));
     finally{btn.disabled=false;btn.textContent='Send message'}})})();
 </script>
 <script>
-(function(){const T=[...document.querySelectorAll('.labtabs button')],D={laptop:'A gaming laptop on the office desk. Drag to turn it, slide the angle, open the lid and press the keys.',gpu:'A graphics card with the insides of an RTX 5090, laid out from teardown photos. The outer shell is an original design. Slide the bar to take it apart, then tap the pieces.'};
+(function(){const T=[...document.querySelectorAll('.labtabs button')],D={laptop:'A gaming laptop built in Blender. Drag to turn it, open the lid and press the keys.',gpu:'RTX 5090 insides in an original shell. Slide to take it apart, then tap the pieces.'};
 function show(k,f){T.forEach(b=>{const on=b.id==='tab-'+k;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;document.getElementById(b.getAttribute('aria-controls')).hidden=!on;if(on&&f)b.focus()});document.getElementById('labtext').textContent=D[k]}
 T.forEach((b,i)=>{b.onclick=()=>show(b.id.slice(4));b.onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d)show(T[(i+d+T.length)%T.length].id.slice(4),1)}});
 const h=()=>{if(location.hash==='#gpu'||location.hash==='#laptop'){show(location.hash.slice(1));document.getElementById('lab').scrollIntoView()}};addEventListener('hashchange',h);h()})();
