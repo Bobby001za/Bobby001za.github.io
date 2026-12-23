@@ -22,7 +22,9 @@ const GROUPS=[
   ['Do',[['typing','Type'],['holding','Check phone']]]];
 const NAME=Object.fromEntries(GROUPS.flatMap(x=>x[1]));
 const KEEP=new Set(['idle','walk','sit','typing','talking_neutral']); /* these carry on until another button is pressed */
-const FPS={walk:18,jump:10,turnaround:7};
+/* play order for clips with drawings to skip: in these walk frames the arms swing the wrong way (remove once redrawn) */
+const ORDER={side_left_walk:[0,1,2,3,4,5,7,8,9,10,11,13,14,15],'3q_left_walk':[0,1,2,3,4,5,6,7,8,9,10,11,13,14]};
+const FPS={walk:14,jump:10,turnaround:7};
 
 let want={act:'idle',ang:2},now=null,f=0,acc=0,last=0,floor=0,loop=false,slow=false,close=false,seen=false,dirty=true,ticket=0,asked=false,hinted=false;
 const cache=new Map();
@@ -50,7 +52,7 @@ function go(act,ang){
     const pick=[0,1,2,3,4].filter(i=>CLIPS[ANGLES[i][0]][act]).sort((a,b)=>Math.abs(a-ang)-Math.abs(b-ang)||b-a);ang=pick[0]}
   want={act,ang};paint();
   const my=++ticket,[view,flip]=ANGLES[ang],slowload=setTimeout(()=>root.classList.add('busy'),180);
-  sheet(view,act).then(im=>{if(my!==ticket)return;now={im,act,flip,n:CLIPS[view][act],view};if(!hinted){hinted=true;setTimeout(()=>root.querySelector(".labhint").classList.add("gone"),3800)}f=0;acc=0;dirty=true;root.classList.add('ready');if(act!=='idle'&&!KEEP.has(act))sheet(view,'idle').catch(()=>{})})
+  sheet(view,act).then(im=>{if(my!==ticket)return;const order=ORDER[view+'_'+act];now={im,act,flip,order,n:order?order.length:CLIPS[view][act],view};if(!hinted){hinted=true;setTimeout(()=>root.querySelector(".labhint").classList.add("gone"),3800)}f=0;acc=0;dirty=true;root.classList.add('ready');if(act!=='idle'&&!KEEP.has(act))sheet(view,'idle').catch(()=>{})})
     .catch(()=>{if(my===ticket&&!now)root.querySelector('.labload').textContent='Yin could not load. Check your connection and try again.'})
     .finally(()=>{clearTimeout(slowload);if(my===ticket)root.classList.remove('busy')})}
 $('yinacts').onclick=e=>{const b=e.target.closest('button');if(b){asked=true;root.querySelector('.labhint').classList.add('gone');go(b.dataset.k,want.ang)}};
@@ -85,7 +87,7 @@ function draw(){
     g.save();g.translate(cw/2,foot);g.scale(1,.16);const s=g.createRadialGradient(0,0,0,0,0,fw*.24);s.addColorStop(0,'rgba(14,6,34,.55)');s.addColorStop(1,'rgba(14,6,34,0)');g.fillStyle=s;g.beginPath();g.arc(0,0,fw*.24,0,7);g.fill();g.restore()}
   g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';g.save();
   if(now.flip){g.translate(cw,0);g.scale(-1,1)}
-  g.drawImage(now.im,f%4*W,(f>>2)*H,W,H,x,y,fw,size);g.restore()}
+  const c=now.order?now.order[f]:f;g.drawImage(now.im,c%4*W,(c>>2)*H,W,H,x,y,fw,size);g.restore()}
 function tick(t){
   if(!seen)return;
   const dt=Math.min(.1,(t-last)/1000);last=t;

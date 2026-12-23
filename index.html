@@ -922,6 +922,6 @@ const m=()=>/^#(gpu|laptop|controller|pc)$/.test(location.hash),jump=()=>documen
 let moved=false;['wheel','touchstart','keydown','pointerdown'].forEach(e=>addEventListener(e,()=>{moved=true},{once:true,passive:true}));
 addEventListener('hashchange',h);h();if(m())[['DOMContentLoaded',0],['load',0],['load',600]].forEach(([e,t])=>addEventListener(e,()=>setTimeout(()=>{if(!moved)jump()},t)))})();
 </script>
-<script src="assets/lab/lab.js" defer></script><script src="assets/lab/gpu.js" defer></script><script src="assets/lab/ctl.js" defer></script><script src="assets/lab/pc.js" defer></script><script src="assets/yin/yin.js?v=2" defer></script>
+<script src="assets/lab/lab.js" defer></script><script src="assets/lab/gpu.js" defer></script><script src="assets/lab/ctl.js" defer></script><script src="assets/lab/pc.js" defer></script><script src="assets/yin/yin.js?v=3" defer></script>
 </body>
 </html>
