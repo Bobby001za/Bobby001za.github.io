@@ -53,7 +53,7 @@ function go(act,ang){
   sheet(view,act).then(im=>{if(my!==ticket)return;now={im,act,flip,n:CLIPS[view][act],view};if(!hinted){hinted=true;setTimeout(()=>root.querySelector(".labhint").classList.add("gone"),3800)}f=0;acc=0;dirty=true;root.classList.add('ready');if(act!=='idle'&&!KEEP.has(act))sheet(view,'idle').catch(()=>{})})
     .catch(()=>{if(my===ticket&&!now)root.querySelector('.labload').textContent='Yin could not load. Check your connection and try again.'})
     .finally(()=>{clearTimeout(slowload);if(my===ticket)root.classList.remove('busy')})}
-$('yinacts').onclick=e=>{const b=e.target.closest('button');if(b){asked=true;go(b.dataset.k,want.ang)}};
+$('yinacts').onclick=e=>{const b=e.target.closest('button');if(b){asked=true;root.querySelector('.labhint').classList.add('gone');go(b.dataset.k,want.ang)}};
 $('yinangles').onclick=e=>{const b=e.target.closest('button');if(!b)return;asked=true;const i=+b.dataset.a;go(CLIPS[ANGLES[i][0]][want.act]?want.act:'idle',i)};
 const toggle=(id,fn)=>{$(id).onclick=e=>{const b=e.currentTarget,on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);fn(on);dirty=true}};
 toggle('yinloop',on=>{loop=on;if(on&&now&&want.act==='idle'&&prev)go(prev,want.ang)});
@@ -76,9 +76,10 @@ let cw=0,ch=0,dpr=1;
 new ResizeObserver(()=>{dpr=Math.min(2,devicePixelRatio||1);cw=root.clientWidth;ch=root.clientHeight;cv.width=Math.round(cw*dpr);cv.height=Math.round(ch*dpr);dirty=true}).observe(root);
 function draw(){
   g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,cw,ch);if(!now||!cw)return;
-  const size=close?ch*2.15:Math.min(ch*1.0,cw*1.5),fw=size*W/H,x=cw/2-fw/2,foot=ch*.915,y=close?ch*.1-size*.075:foot-size*(1050/1080);
+  /* the strip under her feet is kept free for the action name */
+  const foot=ch-64,size=close?ch*2.15:Math.min(foot/.93,cw*1.5),fw=size*W/H,x=cw/2-fw/2,y=close?ch*.1-size*.075:foot-size*(1050/1080);
   if(!close){
-    const hz=ch*.8,gap=cw/9;g.lineWidth=1;
+    const hz=foot-ch*.115,gap=cw/9;g.lineWidth=1;
     for(let i=-14;i<=14;i++){const b=i*gap+((floor*fw)%gap);g.strokeStyle='rgba(220,205,255,.20)';g.beginPath();g.moveTo(cw/2+b*.62,hz);g.lineTo(cw/2+b*1.25,ch);g.stroke()}
     for(let i=0;i<5;i++){const yy=hz+(ch-hz)*(i/5)**1.5;g.strokeStyle=`rgba(220,205,255,${.1+i*.035})`;g.beginPath();g.moveTo(0,yy);g.lineTo(cw,yy);g.stroke()}
     g.save();g.translate(cw/2,foot);g.scale(1,.16);const s=g.createRadialGradient(0,0,0,0,0,fw*.24);s.addColorStop(0,'rgba(14,6,34,.55)');s.addColorStop(1,'rgba(14,6,34,0)');g.fillStyle=s;g.beginPath();g.arc(0,0,fw*.24,0,7);g.fill();g.restore()}

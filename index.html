@@ -327,8 +327,8 @@ html.light .labtabs button:not([aria-selected=true]):hover{background:rgba(20,10
 #yinstage{height:auto;min-height:520px;background:radial-gradient(circle at 50% 42%,#a58bea 0%,#6d4fc4 34%,#35206f 68%,#170d38 100%)}
 #yinstage canvas{touch-action:pan-y}
 #yinstage::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;border-radius:inherit;background:linear-gradient(120deg,rgba(255,255,255,.16),transparent 30%);box-shadow:inset 0 1px 0 rgba(255,255,255,.28)}
-.yintag{position:absolute;left:14px;top:14px;z-index:2;display:flex;align-items:center;gap:9px;font:600 14px var(--body);color:#F1EFFA;padding:8px 15px 8px 13px;border-radius:999px;background:rgba(10,8,20,.5);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);opacity:0;transition:opacity .4s}
-.ready .yintag{opacity:1}.yintag i{width:8px;height:8px;border-radius:50%;background:#2BFFA3;box-shadow:0 0 10px #2BFFA3}
+.yintag{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);white-space:nowrap;z-index:2;display:flex;align-items:center;gap:9px;font:600 14px var(--body);color:#F1EFFA;padding:8px 15px 8px 13px;border-radius:999px;background:rgba(10,8,20,.5);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);opacity:0;transition:opacity .4s}
+.ready .labhint.gone~.yintag{opacity:1}.yintag i{width:8px;height:8px;border-radius:50%;background:#2BFFA3;box-shadow:0 0 10px #2BFFA3}
 .busy .yintag i{background:#FFD166;box-shadow:0 0 10px #FFD166}
 .yinpanel{display:grid;gap:18px;align-content:space-between;padding:12px 12px 10px}
 .yinpanel h3{font:600 14px var(--display);letter-spacing:-.01em;margin-bottom:9px}
@@ -922,6 +922,6 @@ const m=()=>/^#(gpu|laptop|controller|pc)$/.test(location.hash),jump=()=>documen
 let moved=false;['wheel','touchstart','keydown','pointerdown'].forEach(e=>addEventListener(e,()=>{moved=true},{once:true,passive:true}));
 addEventListener('hashchange',h);h();if(m())[['DOMContentLoaded',0],['load',0],['load',600]].forEach(([e,t])=>addEventListener(e,()=>setTimeout(()=>{if(!moved)jump()},t)))})();
 </script>
-<script src="assets/lab/lab.js" defer></script><script src="assets/lab/gpu.js" defer></script><script src="assets/lab/ctl.js" defer></script><script src="assets/lab/pc.js" defer></script><script src="assets/yin/yin.js" defer></script>
+<script src="assets/lab/lab.js" defer></script><script src="assets/lab/gpu.js" defer></script><script src="assets/lab/ctl.js" defer></script><script src="assets/lab/pc.js" defer></script><script src="assets/yin/yin.js?v=2" defer></script>
 </body>
 </html>
