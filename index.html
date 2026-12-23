@@ -321,6 +321,36 @@ html.light .labtabs button:not([aria-selected=true]):hover{background:rgba(20,10
 /* very small phones: the 3D controls wrap instead of pushing the page wider than the screen */
 @media(max-width:350px){.lab,.labbar>*,#lab .shead>*{min-width:0}.labviews,.gpurow .labviews{flex-wrap:wrap;justify-content:center}.labtabs{gap:4px}.labtabs button{font-size:12px;padding:10px 2px}.gpuapart{grid-template-columns:1fr}.clink>*{min-width:0}.clink{overflow-wrap:anywhere}}
 @media(max-width:400px){.contact h2{font-size:clamp(34px,11.4vw,46px)}}
+/* Yin control center */
+#yin .shead{margin-bottom:28px}#yin .shead h2{font-size:clamp(38px,4.3vw,56px)}#yin .shead p{max-width:60ch}
+.yin{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.02fr);gap:14px}
+#yinstage{height:auto;min-height:520px;background:radial-gradient(circle at 50% 42%,#a58bea 0%,#6d4fc4 34%,#35206f 68%,#170d38 100%)}
+#yinstage canvas{touch-action:pan-y}
+#yinstage::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;border-radius:inherit;background:linear-gradient(120deg,rgba(255,255,255,.16),transparent 30%);box-shadow:inset 0 1px 0 rgba(255,255,255,.28)}
+.yintag{position:absolute;left:14px;top:14px;z-index:2;display:flex;align-items:center;gap:9px;font:600 14px var(--body);color:#F1EFFA;padding:8px 15px 8px 13px;border-radius:999px;background:rgba(10,8,20,.5);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);opacity:0;transition:opacity .4s}
+.ready .yintag{opacity:1}.yintag i{width:8px;height:8px;border-radius:50%;background:#2BFFA3;box-shadow:0 0 10px #2BFFA3}
+.busy .yintag i{background:#FFD166;box-shadow:0 0 10px #FFD166}
+.yinpanel{display:grid;gap:18px;align-content:space-between;padding:12px 12px 10px}
+.yinpanel h3{font:600 14px var(--display);letter-spacing:-.01em;margin-bottom:9px}
+.yinangles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;padding:4px;border-radius:18px;background:rgba(0,0,0,.25)}
+#yinstage .labhint{top:auto;bottom:12px;font-size:13px;padding:7px 14px}.yinacts{display:grid;gap:16px}@media(min-width:961px){.yintop,.yingroup{display:grid;grid-template-columns:68px minmax(0,1fr);align-items:start}.yinpanel .yintop h3{margin:16px 0 0}.yinpanel .yingroup h3{margin:10px 0 0}.yinpanel .yingroup button{padding:8px 13px;font-size:13.5px;min-height:40px}}.yingroup>div{display:flex;flex-wrap:wrap;gap:7px}
+.yinpanel button{font:600 14px/1.2 var(--body);color:var(--txt);min-height:42px;padding:9px 15px;border-radius:999px;border:1px solid var(--edge);background:rgba(255,255,255,.06);box-shadow:var(--hi);cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:background .2s,color .2s,transform .2s,box-shadow .2s}
+.yinpanel button:hover{background:rgba(255,255,255,.13)}.yinpanel button:active{transform:scale(.95)}
+.yinpanel .yinangles button{padding:9px 2px;border-color:transparent;background:none;box-shadow:none;color:var(--soft);white-space:nowrap;border-radius:14px}
+.yinpanel button[aria-pressed=true],.yinpanel .yinangles button[aria-pressed=true]{color:#07060D;border-color:transparent;background:linear-gradient(100deg,#00F0FF,#8B5CFF);box-shadow:0 8px 22px -10px rgba(0,240,255,.8),inset 0 1px 0 rgba(255,255,255,.5)}
+.yinopts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;padding-top:16px;border-top:1px solid var(--edge)}
+.yinpanel .yinopts button{padding:9px 6px}
+html.light .yinangles{background:rgba(21,18,31,.06)}
+html.light .yinpanel button{background:rgba(255,255,255,.55)}html.light .yinpanel button:hover{background:rgba(255,255,255,.95)}
+html.light .yinpanel .yinangles button{background:none}
+html.light .yinpanel button[aria-pressed=true],html.light .yinpanel .yinangles button[aria-pressed=true]{background:linear-gradient(100deg,#00F0FF,#8B5CFF)}
+@media(max-width:960px){.yin{grid-template-columns:minmax(0,1fr)}#yinstage{min-height:0;height:clamp(320px,56svh,560px)}.yinpanel{padding:4px 6px 8px}}
+@media(max-width:640px){#yin .shead h2{font-size:38px}
+  /* on phones she stays in view while the buttons scroll underneath */
+  #yinstage{height:clamp(270px,46svh,430px);position:sticky;top:72px;z-index:3}
+  .yinacts{gap:14px}.yingroup>div{gap:6px}.yinpanel button{padding:9px 13px;min-height:44px}.yinangles button{font-size:13px!important}}
+@media(max-width:380px){.yinpanel .yinangles button{font-size:12px!important;padding:9px 0;letter-spacing:-.02em}}
+@media(max-width:350px){.yinangles{gap:0;padding:3px}.yinpanel .yinangles button{font-size:11px!important;padding:9px 0;letter-spacing:-.02em}.yinpanel .yinopts button{font-size:12.5px}}
 </style>
 </head>
 <body>
@@ -424,6 +454,22 @@ html.light .labtabs button:not([aria-selected=true]):hover{background:rgba(20,10
   <section id="work">
     <div class="shead rv"><h2>Motion work</h2><p>Pieces I directed and built in 2026, using AI tools like Claude to speed up the animation and sound.</p><span class="count" id="count"></span></div>
     <div id="rows"></div>
+  </section>
+
+  <section id="yin">
+    <div class="shead rv"><h2>Personal ongoing project</h2><p>Meet Yin, the pixel art elf who hosts my videos. I'm building her a full library of movements with the help of AI, so she can walk, talk and react on screen. Pick an action and bring her to life.</p><span class="count" id="yincount"></span></div>
+    <div class="lab glass rv yin">
+      <div id="yinstage" class="labstage">
+        <canvas tabindex="0" role="application" aria-label="Yin, an animated pixel art elf. Use the control center to choose her actions. With this selected, hold the left or right arrow key to walk and press space to jump."></canvas>
+        <span class="labload">Loading Yin</span><span class="labhint">Drag to turn her</span>
+        <span class="yintag"><i></i><span id="yinnow">Idle</span></span>
+      </div>
+      <div class="yinpanel">
+        <div class="yintop"><h3>Angle</h3><div class="yinangles" id="yinangles" role="group" aria-label="Angle"></div></div>
+        <div class="yinacts" id="yinacts"></div>
+        <div class="yinopts" role="group" aria-label="Playback"><button id="yinloop" aria-pressed="false">Loop</button><button id="yinslow" aria-pressed="false">Slow-mo</button><button id="yinclose" aria-pressed="false">Close-up</button></div>
+      </div>
+    </div>
   </section>
 
   <section id="skills">
@@ -876,6 +922,6 @@ const m=()=>/^#(gpu|laptop|controller|pc)$/.test(location.hash),jump=()=>documen
 let moved=false;['wheel','touchstart','keydown','pointerdown'].forEach(e=>addEventListener(e,()=>{moved=true},{once:true,passive:true}));
 addEventListener('hashchange',h);h();if(m())[['DOMContentLoaded',0],['load',0],['load',600]].forEach(([e,t])=>addEventListener(e,()=>setTimeout(()=>{if(!moved)jump()},t)))})();
 </script>
-<script src="assets/lab/lab.js" defer></script><script src="assets/lab/gpu.js" defer></script><script src="assets/lab/ctl.js" defer></script><script src="assets/lab/pc.js" defer></script>
+<script src="assets/lab/lab.js" defer></script><script src="assets/lab/gpu.js" defer></script><script src="assets/lab/ctl.js" defer></script><script src="assets/lab/pc.js" defer></script><script src="assets/yin/yin.js" defer></script>
 </body>
 </html>
