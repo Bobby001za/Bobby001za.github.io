@@ -74,10 +74,12 @@ let PM,PB,none;const AN=gl.getExtension('EXT_texture_filter_anisotropic');
 /* ---------- artwork ---------- */
 let TX={};const px=document.createElement('canvas');px.width=px.height=1;const lin=x=>Math.pow(x/255,2.2);
 const tex=k=>TX[k]||(TX[k]=new Promise((ok,no)=>{const im=new Image;im.decoding='async';im.onload=()=>{const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.texImage2D(gl.TEXTURE_2D,0,gl.SRGB8_ALPHA8,gl.RGBA,gl.UNSIGNED_BYTE,im);gl.generateMipmap(gl.TEXTURE_2D);for(const[a,b]of[[gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,a,b);if(AN)gl.texParameterf(gl.TEXTURE_2D,AN.TEXTURE_MAX_ANISOTROPY_EXT,Math.min(8,gl.getParameter(AN.MAX_TEXTURE_MAX_ANISOTROPY_EXT)));
-  const g=px.getContext('2d',{willReadFrequently:true}),at=x=>{g.drawImage(im,im.width*x,im.height*.03,4,4,0,0,1,1);return[...g.getImageData(0,0,1,1).data].slice(0,3).map(lin)};ok({t,l:at(.01),r:at(.985),k})};im.onerror=()=>{delete TX[k];no()};im.src=BASE+k+'.webp?v=3'}));
+  const g=px.getContext('2d',{willReadFrequently:true}),at=x=>{g.drawImage(im,im.width*x,im.height*.03,4,4,0,0,1,1);return[...g.getImageData(0,0,1,1).data].slice(0,3).map(lin)};ok({t,l:at(.01),r:at(.985),k})};im.onerror=()=>{delete TX[k];no()};im.src=BASE+k+'.webp?v=4'}));
 
 /* ---------- cards ---------- */
-const items=Object.keys(SH).map((k,j)=>({k,j,s:SH[k],i:0,A:null,B:null,mix:1,sc:0,yaw:-28,pitch:7,z:1,py:0,vy:0,req:0,G:{yaw:null,pitch:7,z:1,py:0}})),n=items.length;
+const items=Object.keys(SH).map((k,j)=>({k,j,s:SH[k],i:0,A:null,B:null,mix:1,sc:0,yaw:SH[k].b?-14:0,pitch:7,z:1,py:0,vy:0,req:0,G:{yaw:null,pitch:7,z:1,py:0}})),n=items.length;
+/* packs wait and arrive facing forward, hold there, then start their slow spin */
+const HOLD=2.4,home=it=>{const a=it.s.b?-14:0;return a+360*Math.round((it.yaw-a)/360)},face=it=>{it.vy=0;it.G.yaw=home(it);rest=HOLD};
 const many=s=>s.d.length>1?s.d.length+' designs':'1 design';
 stage.innerHTML=items.map((it,j)=>`<div class="slide" role="group" aria-roledescription="slide" aria-label="${j+1} of ${n}: ${it.s.n}"><canvas></canvas><div class="shade"></div><span class="dur">${many(it.s)}</span><div class="cap">${it.s.n}</div></div>`).join('');
 const slides=[...stage.children];items.forEach((it,j)=>{it.el=slides[j];it.c=it.el.querySelector('canvas');it.x=it.c.getContext('2d',{alpha:false});it.sh=it.el.querySelector('.shade')});
@@ -92,17 +94,17 @@ const clamp=(x,a,b)=>Math.min(b,Math.max(a,x)),TAN=Math.tan(13*Math.PI/180),wrap
 function evict(){const keep=new Set;items.forEach(it=>{if(Math.abs(off(it.j))<NEAR()+.6)keep.add(it.s.d[it.i][0])});const c=cur();keep.add(c.s.d[(c.i+1)%c.s.d.length][0]);
  items.forEach(it=>{if(Math.abs(off(it.j))>=NEAR()+.6&&it.B){it.A=it.B=null;it.sc=0;it.req++;it.busy=false}});
  for(const k in TX)if(!keep.has(k)){const p=TX[k];p.then(o=>{if(TX[k]!==p||items.some(it=>it.A===o||it.B===o))return;delete TX[k];gl.deleteTexture(o.t)},()=>{})}}
-async function put(it,kick){const id=++it.req;it.busy=true;let t;try{t=await tex(it.s.d[it.i][0])}catch{it.busy=false;return}if(id!==it.req)return;it.busy=false;if(!it.s.vao)build(it.s);
- if(!it.B){it.A=it.B=t;it.mix=1}else if(it.B!==t){it.A=it.mix>.5?it.B:it.A;it.B=t;it.mix=RM?1:0;if(kick&&!RM)it.vy=Math.max(it.vy,150)}dirty=2;wake()}
+async function put(it){const id=++it.req;it.busy=true;let t;try{t=await tex(it.s.d[it.i][0])}catch{it.busy=false;return}if(id!==it.req)return;it.busy=false;if(!it.s.vao)build(it.s);
+ if(!it.B){it.A=it.B=t;it.mix=1;if(it===cur()&&!pts.size)face(it)}else if(it.B!==t){it.A=it.mix>.5?it.B:it.A;it.B=t;it.mix=RM?1:0}dirty=2;wake()}
 function near(){if(!up)return;items.forEach(it=>{if(!it.B&&!it.busy&&Math.abs(off(it.j))<NEAR())put(it)})}
 
 /* ---------- words, thumbnails and bars ---------- */
 function words(it){const d=it.s.d[it.i],m=it.s.d.length;el.h.textContent=d[1];el.p.textContent=d[2];el.num.textContent=m>1?`${it.i+1} of ${m}`:'1 of 1';[...el.th.children].forEach((b,j)=>{b.classList.toggle('on',j===it.i);b.setAttribute('aria-pressed',j===it.i)})}
 function setFront(f,first){const o=cur();if(!first)Object.assign(o.G,{yaw:null,pitch:7,z:1,py:0});slides[front].classList.remove('front');o.c.style.touchAction='pan-y';front=f;const it=cur();slides[f].classList.add('front');it.c.style.touchAction='pan-y';slides[f].append(hint,zoomer);mark('');
  bars.forEach((b,j)=>{b.querySelector('i').style.width=j===f?'100%':'0%';b.setAttribute('aria-current',j===f)});el.shape.textContent=it.s.n;
- el.txt.classList.add('swap');setTimeout(()=>{if(front!==f)return;el.th.innerHTML=it.s.d.map(d=>`<button aria-label="${d[1]}" title="${d[1]}"><img src="${BASE}t_${d[0]}.webp?v=3" alt="" width="144" height="144" loading="lazy"></button>`).join('');[...el.th.children].forEach((b,j)=>b.onclick=()=>design(j));words(it);el.txt.classList.remove('swap')},first?0:180);
- rest=0;evict();near();if(up&&it.s.d[1])tex(it.s.d[(it.i+1)%it.s.d.length][0]).catch(()=>{})}
-function design(i){const it=cur(),m=it.s.d.length;i=(i+m)%m;if(i===it.i)return;it.i=i;words(it);touch(1.2);put(it,1).then(()=>{evict();if(it===cur())tex(it.s.d[(i+1)%m][0]).catch(()=>{})})}
+ el.txt.classList.add('swap');setTimeout(()=>{if(front!==f)return;el.th.innerHTML=it.s.d.map(d=>`<button aria-label="${d[1]}" title="${d[1]}"><img src="${BASE}t_${d[0]}.webp?v=4" alt="" width="144" height="144" loading="lazy"></button>`).join('');[...el.th.children].forEach((b,j)=>b.onclick=()=>design(j));words(it);el.txt.classList.remove('swap')},first?0:180);
+ face(it);evict();near();if(up&&it.s.d[1])tex(it.s.d[(it.i+1)%it.s.d.length][0]).catch(()=>{})}
+function design(i){const it=cur(),m=it.s.d.length;i=(i+m)%m;if(i===it.i)return;it.i=i;words(it);if(!zoomed()&&!views.some(b=>b.classList.contains('on')))face(it);touch(HOLD);put(it).then(()=>{evict();if(it===cur())tex(it.s.d[(i+1)%m][0]).catch(()=>{})})}
 function go(dx){tgt=Math.round(tgt)+dx;wake()}
 const to=j=>{let d=wrapI(j-Math.round(tgt));if(d>n/2)d-=n;go(d)};
 
@@ -156,7 +158,7 @@ function layout(){const cw=slides[0].offsetWidth;slides.forEach((s,j)=>{const d=
   s.style.transform=`translate3d(${x.toFixed(1)}px,0,${(-Math.min(a,2.4)*190).toFixed(1)}px) rotateY(${(-c*50).toFixed(2)}deg)`;s.style.opacity=op.toFixed(3);s.style.zIndex=String(100-Math.round(a*10));s.style.visibility=op<.01?'hidden':'visible';items[j].sh.style.opacity=Math.min(1,a*.62).toFixed(3)});
  const f=wrapI(Math.round(pos));if(f!==front)setFront(f);near()}
 function step(dt){T+=dt;const e=r=>RM?1:1-Math.exp(-dt*r);rest=Math.max(0,rest-dt);if(!drag){pos+=(tgt-pos)*e(5);if(Math.abs(tgt-pos)<.0004)pos=tgt}light+=(lt-light)*e(4);
- for(const it of items){const G=it.G,me=it.j===front;if(Math.abs(off(it.j))>2.4)continue;const hold=me&&(rest||pts.size);
+ for(const it of items){const G=it.G,me=it.j===front;if(Math.abs(off(it.j))>2.4)continue;const hold=me&&(rest||pts.size);if(!me){it.vy=0;G.yaw=home(it)}
   if(!(me&&pts.size)){if(G.yaw!==null){it.yaw+=(G.yaw-it.yaw)*e(6);if(Math.abs(G.yaw-it.yaw)<.2&&!rest)G.yaw=null}else{const b=spin&&!hold&&!RM?20*Math.max(.35,it.z):0;it.vy+=(b-it.vy)*e(b?1.3:2.4);it.yaw+=it.vy*dt;if(b&&G.z>=.8)G.pitch+=(7-G.pitch)*e(1.2)}}
   it.pitch+=(G.pitch-it.pitch)*e(7);it.z+=(G.z-it.z)*e(6);it.py+=(G.py-it.py)*e(9);if(it.mix<1)it.mix=Math.min(1,it.mix+dt/.8);if(it.B)it.sc+=(1-it.sc)*e(5)}}
 function paint(all){const w=slides[0].offsetWidth,h=slides[0].offsetHeight;if(w<20)return;CW=w;CH=h;const W=Math.round(w*q),H=Math.round(h*q);if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H;all=true}
