@@ -18,11 +18,12 @@ function build(s){const v=[],ix=[];const add=(p,n,u,w,m)=>v.push(p[0],p[1],p[2],
   const lathe=(pr,m)=>{const nn=pr.map((p,i)=>{let x=0,y=0;for(const[a,b]of[[pr[i-1],p],[p,pr[i+1]]])if(a&&b){const l=Math.hypot(b[0]-a[0],b[1]-a[1])||1;x-=(b[1]-a[1])/l;y+=(b[0]-a[0])/l}const l=Math.hypot(x,y)||1;return[x/l,y/l]});const st=v.length/9;
    pr.forEach((p,i)=>{for(let j=0;j<=SEG;j++){const u=j/SEG,a=(u-.5)*Math.PI*2,sn=Math.sin(a),c=Math.cos(a);add([sn*p[0],p[1],c*p[0]],[sn*nn[i][0],nn[i][1],c*nn[i][0]],u,m?p[0]/R:.5-p[1]/H,m)}});
    for(let i=0;i<pr.length-1;i++)for(let j=0;j<SEG;j++){const a=st+i*(SEG+1)+j,b=a+SEG+1;ix.push(a,b,a+1,a+1,b,b+1)}};
-  const o=.013,L=.105,t=h+L,e=.02;/* lid: stamped rings, raised rim, straight skirt, rolled lower edge */
-  lathe(round([[0,t-e],[R*.3,t-e],[R*.33,t-e+.007],[R*.36,t-e],[R*.66,t-e],[R*.69,t-e+.007],[R*.72,t-e],[R-.034,t-e],[R-.026,t+.004],[R+o,t+.004,.012],[R+o,h+.012],[R+o+.006,h+.008],[R+o+.006,h-.004],[R-.004,h-.004]],.005),1);
+  /* the lid and base are exactly as wide as the can, with a fine groove where they meet the label */
+  const L=.105,t=h+L,e=.02;/* lid: stamped rings, raised rim, straight skirt */
+  lathe(round([[0,t-e],[R*.3,t-e],[R*.33,t-e+.007],[R*.36,t-e],[R*.66,t-e],[R*.69,t-e+.007],[R*.72,t-e],[R-.034,t-e],[R-.026,t+.004],[R,t+.004,.014],[R,h+.007,.003],[R-.006,h+.004,.002],[R-.006,h]],.005),1);
   lathe([[R,h],[R,-h]],0);
-  lathe(round([[R-.002,-h+.002],[R+.009,-h],[R+.009,-h-.02],[R-.014,-h-.02],[R-.022,-h-.006],[R*.62,-h-.006],[R*.6,-h-.011],[R*.57,-h-.006],[0,-h-.006]],.005),1);
-  s.half=[R+.02,h+L/2+.01,R+.02];s.off=-(L-.02)/2;
+  lathe(round([[R-.006,-h],[R-.006,-h-.004,.002],[R,-h-.007,.003],[R,-h-.022],[R-.014,-h-.022],[R-.022,-h-.006],[R*.62,-h-.006],[R*.6,-h-.011],[R*.57,-h-.006],[0,-h-.006]],.005),1);
+  s.half=[R+.002,h+L/2+.01,R+.002];s.off=-(L-.02)/2;
  }else{const[W,H,D]=s.b,h=[W/2,H/2,D/2],r=.011,T=2*(H+D),g=l=>{const a=[-l,-l+r*.15,-l+r*.35,-l+r*.6,-l+r,-l+r*1.6],b=a.map(x=>-x).reverse();return[...a,0,...b]};
   const face=(ax,ay,az,sg,uv,m)=>{const A=g(h[ax]),B=g(h[ay]),st=v.length/9;for(const y of B)for(const x of A){const p=[0,0,0];p[ax]=x;p[ay]=y;p[az]=h[az]*sg;const q=p.map((k,i)=>Math.max(-h[i]+r,Math.min(h[i]-r,k))),d=p.map((k,i)=>k-q[i]),l=Math.hypot(...d),n=d.map(k=>k/l),w=uv(x/h[ax]*.5+.5,y/h[ay]*.5+.5);add(q.map((k,i)=>k+n[i]*r),n,w[0],w[1],m)}
    const c=A.length;for(let j=0;j<B.length-1;j++)for(let i=0;i<c-1;i++){const a=st+j*c+i;ix.push(a,a+1,a+c,a+1,a+c+1,a+c)}};
@@ -73,7 +74,7 @@ let PM,PB,none;const AN=gl.getExtension('EXT_texture_filter_anisotropic');
 /* ---------- artwork ---------- */
 let TX={};const px=document.createElement('canvas');px.width=px.height=1;const lin=x=>Math.pow(x/255,2.2);
 const tex=k=>TX[k]||(TX[k]=new Promise((ok,no)=>{const im=new Image;im.decoding='async';im.onload=()=>{const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.texImage2D(gl.TEXTURE_2D,0,gl.SRGB8_ALPHA8,gl.RGBA,gl.UNSIGNED_BYTE,im);gl.generateMipmap(gl.TEXTURE_2D);for(const[a,b]of[[gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,a,b);if(AN)gl.texParameterf(gl.TEXTURE_2D,AN.TEXTURE_MAX_ANISOTROPY_EXT,Math.min(8,gl.getParameter(AN.MAX_TEXTURE_MAX_ANISOTROPY_EXT)));
-  const g=px.getContext('2d',{willReadFrequently:true}),at=x=>{g.drawImage(im,im.width*x,im.height*.03,4,4,0,0,1,1);return[...g.getImageData(0,0,1,1).data].slice(0,3).map(lin)};ok({t,l:at(.01),r:at(.985),k})};im.onerror=()=>{delete TX[k];no()};im.src=BASE+k+'.webp'}));
+  const g=px.getContext('2d',{willReadFrequently:true}),at=x=>{g.drawImage(im,im.width*x,im.height*.03,4,4,0,0,1,1);return[...g.getImageData(0,0,1,1).data].slice(0,3).map(lin)};ok({t,l:at(.01),r:at(.985),k})};im.onerror=()=>{delete TX[k];no()};im.src=BASE+k+'.webp?v=3'}));
 
 /* ---------- cards ---------- */
 const items=Object.keys(SH).map((k,j)=>({k,j,s:SH[k],i:0,A:null,B:null,mix:1,sc:0,yaw:-28,pitch:7,z:1,py:0,vy:0,req:0,G:{yaw:null,pitch:7,z:1,py:0}})),n=items.length;
@@ -99,7 +100,7 @@ function near(){if(!up)return;items.forEach(it=>{if(!it.B&&!it.busy&&Math.abs(of
 function words(it){const d=it.s.d[it.i],m=it.s.d.length;el.h.textContent=d[1];el.p.textContent=d[2];el.num.textContent=m>1?`${it.i+1} of ${m}`:'1 of 1';[...el.th.children].forEach((b,j)=>{b.classList.toggle('on',j===it.i);b.setAttribute('aria-pressed',j===it.i)})}
 function setFront(f,first){const o=cur();if(!first)Object.assign(o.G,{yaw:null,pitch:7,z:1,py:0});slides[front].classList.remove('front');o.c.style.touchAction='pan-y';front=f;const it=cur();slides[f].classList.add('front');it.c.style.touchAction='pan-y';slides[f].append(hint,zoomer);mark('');
  bars.forEach((b,j)=>{b.querySelector('i').style.width=j===f?'100%':'0%';b.setAttribute('aria-current',j===f)});el.shape.textContent=it.s.n;
- el.txt.classList.add('swap');setTimeout(()=>{if(front!==f)return;el.th.innerHTML=it.s.d.map(d=>`<button aria-label="${d[1]}" title="${d[1]}"><img src="${BASE}t_${d[0]}.webp" alt="" width="144" height="144" loading="lazy"></button>`).join('');[...el.th.children].forEach((b,j)=>b.onclick=()=>design(j));words(it);el.txt.classList.remove('swap')},first?0:180);
+ el.txt.classList.add('swap');setTimeout(()=>{if(front!==f)return;el.th.innerHTML=it.s.d.map(d=>`<button aria-label="${d[1]}" title="${d[1]}"><img src="${BASE}t_${d[0]}.webp?v=3" alt="" width="144" height="144" loading="lazy"></button>`).join('');[...el.th.children].forEach((b,j)=>b.onclick=()=>design(j));words(it);el.txt.classList.remove('swap')},first?0:180);
  rest=0;evict();near();if(up&&it.s.d[1])tex(it.s.d[(it.i+1)%it.s.d.length][0]).catch(()=>{})}
 function design(i){const it=cur(),m=it.s.d.length;i=(i+m)%m;if(i===it.i)return;it.i=i;words(it);touch(1.2);put(it,1).then(()=>{evict();if(it===cur())tex(it.s.d[(i+1)%m][0]).catch(()=>{})})}
 function go(dx){tgt=Math.round(tgt)+dx;wake()}
