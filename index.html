@@ -321,19 +321,20 @@ html.light .labtabs button:not([aria-selected=true]):hover{background:rgba(20,10
 /* very small phones: the 3D controls wrap instead of pushing the page wider than the screen */
 @media(max-width:350px){.lab,.labbar>*,#lab .shead>*{min-width:0}.labviews,.gpurow .labviews{flex-wrap:wrap;justify-content:center}.labtabs{gap:4px}.labtabs button{font-size:12px;padding:10px 2px}.gpuapart{grid-template-columns:1fr}.clink>*{min-width:0}.clink{overflow-wrap:anywhere}}
 @media(max-width:400px){.contact h2{font-size:clamp(34px,11.4vw,46px)}}
-/* Forest Fairies packaging */
-#packaging{padding-top:0;scroll-margin-top:96px}html.light #packstage{background:#e6e2f3}html.light #packstage .ib{background:rgba(255,255,255,.72);border-color:rgba(21,18,31,.16);color:#15121F}#packaging .shead{margin-bottom:22px}#packaging .shead p{max-width:62ch}
+/* Forest Fairies packaging: the motion work carousel with 3D packs on the cards */
+#packaging{padding-top:0;scroll-margin-top:96px;overflow-x:clip}#packaging .shead{margin-bottom:0}#packaging .shead p{max-width:62ch}
 .packhead{display:flex;align-items:center;gap:18px}.packlogo{flex:none;width:92px;aspect-ratio:206/200;background:var(--txt);-webkit-mask:url(assets/pack/logo.webp) center/contain no-repeat;mask:url(assets/pack/logo.webp) center/contain no-repeat}
-.packtabs{max-width:440px;justify-content:flex-end}
-.packbar{grid-template-columns:minmax(0,1fr) auto;gap:14px 24px}.packinfo b{display:block;font:600 18px/1.25 var(--display);color:var(--txt);letter-spacing:-.02em}.packinfo span{display:block;margin-top:5px;font:500 14.5px/1.4 var(--body);color:var(--soft)}
-.packswap{display:flex;align-items:center;gap:14px}.packswap .pill{cursor:pointer;white-space:nowrap;min-height:44px}.packswap .ib{width:44px;height:44px;font:600 22px/1 var(--body)}
-.packswap div{min-width:104px;text-align:center}#packnum{display:block;font:600 13.5px var(--body);color:var(--soft)}#packdots{display:flex;gap:6px;justify-content:center;margin-top:7px}#packdots i{width:6px;height:6px;border-radius:6px;background:var(--mute);opacity:.45;transition:width .3s,opacity .3s}#packdots i.on{width:18px;opacity:1;background:linear-gradient(90deg,var(--cyan),var(--violet))}
-.lab.one .packswap .pill,.lab.one .packswap .ib,.lab.one #packdots{display:none}
-.packrow{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:8px;border-top:1px solid var(--edge);padding-top:12px}
-@media(max-width:960px){.packtabs{max-width:none;justify-content:flex-start}}
-@media(max-width:640px){#packaging{padding-top:0}#packaging .shead{gap:10px;margin-bottom:14px}#packaging .shead h2{font-size:34px}#packaging .shead p{font-size:15.5px;line-height:1.5}.packhead{gap:12px}.packlogo{width:62px}.packtabs{display:grid;grid-template-columns:repeat(3,1fr)}
-  #packstage{height:clamp(300px,calc(100svh - 420px),118vw)}#packstage .labzoom{right:8px;bottom:8px}.packbar{grid-template-columns:1fr;gap:12px}.packinfo{text-align:center}.packinfo b{font-size:16px}.packswap{justify-content:space-between}.lab.one .packswap{justify-content:center}.packrow{padding-top:8px}.packrow .labopt button{flex:none}}
-@media(max-width:350px){#packaging .shead>*,.packrow>*{min-width:0}#packaging .shead h2{font-size:28px}.packlogo{width:50px}.packswap{gap:8px}.packswap div{min-width:84px}.packrow{flex-wrap:wrap;justify-content:center}}
+#packrow{--cw:min(600px,74vw);margin-bottom:0}#packrow .stage{height:min(calc(var(--cw)*.78),76svh)}#packrow .slide{background:#0a0818}#packrow .slide canvas{width:100%;height:100%;display:block;touch-action:pan-y;-webkit-tap-highlight-color:transparent}
+html.light #packrow .slide{background:#e6e2f3}#packrow .slide .shade{opacity:0}#packrow .slide .dur{transition:opacity .3s}#packrow>.labzoom{display:none}#packrow .labhint{opacity:1;top:auto;bottom:16px}#packrow .labhint.gone{opacity:0}.packno{padding:40px;text-align:center;color:var(--soft)}
+html.light #packrow .labzoom .ib{background:rgba(255,255,255,.72);border-color:rgba(21,18,31,.16);color:#15121F}
+#packrow .info p{margin-bottom:0}#packshape{min-width:112px;text-align:center;font:600 15px var(--body);color:var(--txt);white-space:nowrap}#packrow .ctrls .ib{width:44px;height:44px}
+.packpick{grid-column:1/-1;border-top:1px solid var(--edge);padding-top:14px}.packpick>div:first-child{display:flex;justify-content:space-between;font:600 13.5px var(--body);color:var(--soft);margin-bottom:10px}
+#packthumbs{display:flex;gap:10px}#packthumbs button{flex:0 1 76px;aspect-ratio:1;min-width:0;padding:3px;border:0;border-radius:16px;background:var(--edge);cursor:pointer;transition:transform .25s,background .25s}#packthumbs button:hover{transform:translateY(-2px)}#packthumbs button.on{background:linear-gradient(120deg,#00F0FF,#8B5CFF,#FF2BD6)}#packthumbs img{display:block;width:100%;height:100%;object-fit:cover;border-radius:13px}#packthumbs button:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+.packtools{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:8px;margin-left:-8px}
+@media(max-width:960px){#packaging{overflow-x:visible}}
+@media(max-width:640px){#packaging .shead{gap:10px}#packaging .shead h2{font-size:34px}#packaging .shead p{font-size:15.5px;line-height:1.5}.packhead{gap:12px}.packlogo{width:62px}
+  #packrow{--cw:76vw}#packrow .stage{height:min(calc(var(--cw)*1.14),58svh)}#packrow .labzoom{right:8px;bottom:8px}#packrow .labhint{left:10px;bottom:12px;transform:none;font-size:12.5px;padding:8px 13px}#packrow .slide.front .dur{opacity:0}#packthumbs{gap:7px}#packthumbs button{border-radius:12px;padding:2px}#packthumbs img{border-radius:10px}.packtools .labopt button{flex:none}}
+@media(max-width:350px){#packaging .shead h2{font-size:28px}.packlogo{width:50px}.packtools{flex-wrap:wrap;justify-content:center}}
 </style>
 </head>
 <body>
@@ -435,19 +436,15 @@ html.light .labtabs button:not([aria-selected=true]):hover{background:rgba(20,10
   </section>
 
   <section id="packaging">
-    <div class="shead rv"><div class="packhead"><span class="packlogo" role="img" aria-label="Forest Fairies Sweet Company logo"></span><h2>Packaging</h2></div><p>Boxes and cans I designed for Forest Fairies, a sweet company here in Durban, shown with their permission. Drag to spin one, zoom in to read it, and flip through the designs.</p>
-    <div class="labtabs packtabs" role="tablist" aria-label="Packaging shapes"><button role="tab" id="pk-can" data-pack="can" aria-controls="packpanel" aria-selected="true">Cans</button><button role="tab" id="pk-tall" data-pack="tall" aria-controls="packpanel" aria-selected="false" tabindex="-1">Tall cans</button><button role="tab" id="pk-slim" data-pack="slim" aria-controls="packpanel" aria-selected="false" tabindex="-1">Slim cans</button><button role="tab" id="pk-gift" data-pack="gift" aria-controls="packpanel" aria-selected="false" tabindex="-1">Gift boxes</button><button role="tab" id="pk-kit" data-pack="kit" aria-controls="packpanel" aria-selected="false" tabindex="-1">Kit boxes</button><button role="tab" id="pk-fudge" data-pack="fudge" aria-controls="packpanel" aria-selected="false" tabindex="-1">Small box</button></div></div>
-    <div class="lab glass rv" id="packpanel" role="tabpanel" aria-labelledby="pk-can">
-      <div id="packstage" class="labstage">
-        <canvas tabindex="0" role="application" aria-label="Interactive 3D packaging. Drag or use the arrow keys to turn it, plus and minus to zoom, Enter for the next design."></canvas>
-        <span class="labload">Loading 3D</span><span class="labhint">Drag to spin, pinch to zoom</span>
-        <div class="labzoom"><button class="ib" id="packin" aria-label="Zoom in">+</button><button class="ib" id="packout" aria-label="Zoom out">&minus;</button></div>
-      </div>
-      <div class="labbar packbar">
-        <div class="packinfo" role="status"><b id="packname">Classic Milk Chocolate</b><span id="packsub">Luxury hot chocolate with marshmallows</span></div>
-        <div class="packswap"><button class="ib" id="packprev" aria-label="Previous design">&#8249;</button><div><span id="packnum">Design 1 of 3</span><span id="packdots" aria-hidden="true"></span></div><button class="pill solid sm" id="packnext">Next design</button></div>
-        <div class="packrow"><div class="labviews" role="group" aria-label="Views"><button data-kview="front">Front</button><button data-kview="back">Back</button><button data-kview="top">Top</button><button data-kview="base">Base</button></div><div class="labopt"><button id="packspin" aria-pressed="true"><span>Spin on</span></button></div></div>
-      </div>
+    <div class="shead rv"><div class="packhead"><span class="packlogo" role="img" aria-label="Forest Fairies Sweet Company logo"></span><h2>Packaging</h2></div><p>Boxes and cans I designed for Forest Fairies, a sweet company here in Durban, shown with their permission. Drag the front one to spin it, zoom in to read it, and pick from its other designs below.</p></div>
+    <div class="crow rv" id="packrow">
+      <div class="stagewrap"><div class="stage" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Packaging in 3D. Left and right arrow keys change the shape, Enter shows its next design, Shift with left or right spins it, plus and minus zoom."></div></div>
+      <div class="info glass"><div class="txt"><h4>Classic Milk Chocolate</h4><p>Luxury hot chocolate with marshmallows</p></div>
+        <div class="ctrls"><button class="ib prev" aria-label="Previous shape"><svg viewBox="0 0 16 16"><path d="M10.5 2.5L5 8l5.5 5.5" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button><b id="packshape" aria-live="polite">Cans</b><button class="ib next" aria-label="Next shape"><svg viewBox="0 0 16 16"><path d="M5.5 2.5L11 8l-5.5 5.5" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+        <div class="packpick"><div>Designs for this shape<span id="packnum">1 of 3</span></div><div id="packthumbs" role="group" aria-label="Designs for this shape"></div></div>
+        <div class="packtools"><div class="labviews" role="group" aria-label="Views"><button data-kview="front">Front</button><button data-kview="back">Back</button><button data-kview="top">Top</button><button data-kview="base">Base</button></div><div class="labopt"><button id="packspin" aria-pressed="true"><span>Spin on</span></button></div></div>
+        <div class="timer"></div></div>
+      <div class="labzoom"><button class="ib" id="packin" aria-label="Zoom in">+</button><button class="ib" id="packout" aria-label="Zoom out">&minus;</button></div>
     </div>
   </section>
 
@@ -853,7 +850,8 @@ function makeCarousel(el,items,delay){
     pos=drag.p-dx/step();const now=performance.now();drag.v=-(e.clientX-drag.lx)/step()/Math.max(.001,(now-drag.lt)/1000);drag.lx=e.clientX;drag.lt=now;settled=false});
   const end=e=>{if(!drag)return;const d=drag;drag=null;stage.classList.remove('drag');
     if(d.moved){tgt=Math.round(pos+Math.max(-1.5,Math.min(1.5,d.v*.18)));hold=0;idleUntil=performance.now()+5000;return}
-    const s=e.target.closest&&e.target.closest('.slide');if(!s)return;const i=slides.indexOf(s);let dd=wrapI(i-Math.round(pos));if(dd>n/2)dd-=n;
+    /* a click on a side card can land on the stage in front of it, so look it up by position */
+    const s=(e.target.closest&&e.target.closest('.slide'))||[...slides].sort((a,b)=>b.style.zIndex-a.style.zIndex).find(c=>{const r=c.getBoundingClientRect();return c.style.visibility!=='hidden'&&e.clientX>r.left&&e.clientX<r.right&&e.clientY>r.top&&e.clientY<r.bottom});if(!s)return;const i=slides.indexOf(s);let dd=wrapI(i-Math.round(pos));if(dd>n/2)dd-=n;
     if(dd===0)toggleSound();else go(dd)};
   stage.addEventListener('pointerup',end);stage.addEventListener('pointercancel',()=>{if(drag){drag=null;stage.classList.remove('drag');tgt=Math.round(pos)}});
   let wt;stage.addEventListener('wheel',e=>{if(Math.abs(e.deltaX)<=Math.abs(e.deltaY))return;e.preventDefault();pos+=e.deltaX/step();tgt=pos;settled=false;idleUntil=performance.now()+5000;
@@ -913,6 +911,6 @@ const m=()=>/^#(gpu|laptop|controller|pc)$/.test(location.hash),jump=()=>documen
 let moved=false;['wheel','touchstart','keydown','pointerdown'].forEach(e=>addEventListener(e,()=>{moved=true},{once:true,passive:true}));
 addEventListener('hashchange',h);h();if(m())[['DOMContentLoaded',0],['load',0],['load',600]].forEach(([e,t])=>addEventListener(e,()=>setTimeout(()=>{if(!moved)jump()},t)))})();
 </script>
-<script src="assets/lab/lab.js" defer></script><script src="assets/lab/gpu.js" defer></script><script src="assets/lab/ctl.js" defer></script><script src="assets/lab/pc.js" defer></script><script src="assets/pack/pack.js" defer></script>
+<script src="assets/lab/lab.js" defer></script><script src="assets/lab/gpu.js" defer></script><script src="assets/lab/ctl.js" defer></script><script src="assets/lab/pc.js" defer></script><script src="assets/pack/pack.js?v=2" defer></script>
 </body>
 </html>
