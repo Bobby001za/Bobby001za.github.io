@@ -335,6 +335,14 @@ html.light #packrow .labzoom .ib{background:rgba(255,255,255,.72);border-color:r
 @media(max-width:640px){#packaging .shead{gap:10px}#packaging .shead h2{font-size:34px}#packaging .shead p{font-size:15.5px;line-height:1.5}.packhead{gap:12px}.packlogo{width:62px}
   #packrow{--cw:76vw}#packrow .stage{height:min(calc(var(--cw)*1.14),58svh)}#packrow .labzoom{right:8px;bottom:8px}#packrow .labhint{left:10px;bottom:12px;transform:none;font-size:12.5px;padding:8px 13px}#packrow .slide.front .dur{opacity:0}#packthumbs{gap:7px}#packthumbs button{border-radius:12px;padding:2px}#packthumbs img{border-radius:10px}.packtools .labopt button{flex:none}}
 @media(max-width:350px){#packaging .shead h2{font-size:28px}.packlogo{width:50px}.packtools{flex-wrap:wrap;justify-content:center}}
+#dreampc{padding-bottom:30px;scroll-margin-top:20px}@media(max-width:640px){#dreampc .shead{gap:10px;margin-bottom:22px}#dreampc .shead h2{font-size:34px}#dreampc .shead p{font-size:15.5px;line-height:1.5}}
+.project{display:block;padding:10px;color:var(--txt);text-decoration:none;transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s}
+.project:hover{transform:translateY(-4px)}.project:focus-visible{outline:2px solid var(--cyan);outline-offset:4px}
+.project img{display:block;width:100%;height:auto;border-radius:18px}
+.project .about{display:flex;align-items:center;justify-content:space-between;gap:36px;padding:22px 18px 16px;color:var(--soft);line-height:1.6}.project .about>span{max-width:68ch}
+.project b{flex:none;color:var(--txt);font-weight:700;white-space:nowrap}.project b i{display:inline-block;font-style:normal;color:var(--cyan);transition:transform .3s}.project:hover b i{transform:translate(3px,-3px)}
+@media(max-width:760px){.project{padding:8px}.project .about{display:block;padding:16px 10px 12px}.project b{display:block;margin-top:14px}}
+@media(prefers-reduced-motion:reduce){.project,.project b i{transition:none}.project:hover,.project:hover b i{transform:none}}
 </style>
 </head>
 <body>
@@ -371,6 +379,14 @@ html.light #packrow .labzoom .ib{background:rgba(255,255,255,.72);border-color:r
       <div class="chips" id="chips"><div class="chipfill" id="chipfill"></div></div>
     </div></div>
   </div>
+
+  <section id="dreampc">
+    <div class="shead rv"><h2>My biggest ongoing project</h2><p>dreamPC lets you build a gaming PC in 3D and see what it looks like before you buy it.</p></div>
+    <div class="rv"><a class="project glass" href="https://bobby001za.github.io/DreamPC/" target="_blank" rel="noopener">
+      <img src="assets/img/dreampc.webp" width="2560" height="720" alt="dreamPC: see your PC in 3D before you buy it. Opens the site in a new tab.">
+      <span class="about"><span>Pick from over 1,400 real parts with South African prices and watch each one go into the case. Then add a monitor, keyboard and mouse, choose your RGB colours and check the estimated FPS in popular games.</span><b>Open dreamPC <i aria-hidden="true">&#8599;</i></b></span>
+    </a></div>
+  </section>
 
   <section id="lab">
     <div class="shead rv"><h2>3D work</h2><p id="labtext">A gaming laptop built in Blender. Drag to turn it, open the lid and press the keys.</p>
